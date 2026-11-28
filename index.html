@@ -230,19 +230,82 @@
     border-radius: 20px;
     font-size: 13px;
 }
-        /* SPLASH SCREEN */
-        #splashScreen { position: fixed; inset: 0; background: radial-gradient(circle at center, #1b0d10 0%, #090a0f 85%); z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; transition: opacity 0.4s ease, visibility 0.4s; }
-        #splashScreen.hide { opacity: 0; pointer-events: none; visibility: hidden; }
-        .splash-logo-box { width: 90px; height: 90px; background: linear-gradient(135deg, var(--primary), var(--primary-accent)); border-radius: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 35px var(--primary-glow); margin-bottom: 16px; }
-        .splash-logo-m { font-size: 52px; font-weight: 900; color: #ffffff; line-height: 1; }
-        .splash-title { font-size: 24px; font-weight: 900; color: #ffffff; letter-spacing: 1.5px; margin: 0; text-transform: uppercase; }
-        .splash-title span { color: var(--primary); }
-        .splash-subtitle { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 5px; font-weight: 600; }
-        .yt-spinner-box { margin-top: 25px; }
-        .yt-spinner { width: 32px; height: 32px; border: 3px solid rgba(255, 255, 255, 0.1); border-top: 3px solid var(--primary); border-radius: 50%; animation: ytSpin 0.8s linear infinite; }
-        @keyframes ytSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .splash-footer { position: absolute; bottom: 25px; z-index: 2; font-size: 11px; color: #777; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
-        .splash-footer b { color: var(--primary); font-weight: 800; }
+        
+        /* 🎬 CINEMATIC NETFLIX-STYLE SPLASH SCREEN */
+#splashScreen { 
+    position: fixed; 
+    inset: 0; 
+    background: #090a0f; 
+    z-index: 99999; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    overflow: hidden; 
+    transition: opacity 0.5s ease, visibility 0.5s; 
+}
+#splashScreen.hide { 
+    opacity: 0; 
+    pointer-events: none; 
+    visibility: hidden; 
+}
+
+/* Background Poster Wall */
+.splash-bg-posters {
+    position: absolute;
+    inset: -20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    opacity: 0.32; /* Thoda dim taake logo saaf dikhe */
+    filter: blur(4px) brightness(0.75);
+    transform: scale(1.08);
+    animation: splashPan 12s linear infinite alternate;
+    z-index: 1;
+    pointer-events: none;
+}
+@keyframes splashPan {
+    0% { transform: scale(1.08) translateY(0); }
+    100% { transform: scale(1.15) translateY(-30px); }
+}
+.splash-poster-item {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Dark Gradient Vignette Overlay */
+.splash-dark-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(9, 10, 15, 0.75) 0%, rgba(9, 10, 15, 0.95) 90%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.splash-content-box {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: splashZoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes splashZoomIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.splash-title { font-size: 24px; font-weight: 900; color: #ffffff; letter-spacing: 1.5px; margin: 0; text-transform: uppercase; }
+.splash-title span { color: var(--primary); }
+.splash-subtitle { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; font-weight: 600; }
+.yt-spinner-box { margin-top: 20px; }
+.yt-spinner { width: 30px; height: 30px; border: 3px solid rgba(255, 255, 255, 0.1); border-top: 3px solid var(--primary); border-radius: 50%; animation: ytSpin 0.8s linear infinite; }
+@keyframes ytSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.splash-footer { position: absolute; bottom: 25px; z-index: 5; font-size: 11px; color: #777; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+.splash-footer b { color: var(--primary); font-weight: 800; }
 
         /* 🚫 TICKER BOX MUKAMMAL KHATAM */
 #liveNoticeBar, .ticker-row-container { 
@@ -268,45 +331,71 @@
         #whatsappFloatingBtn { display: none; }
         #maintOverlay { display: none; position: fixed; inset: 0; background: #090a0f; z-index: 999999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 25px; }
 
-        /* 🌟 HEADER & LOGO BHI SCROLL PAR SATH UPAR NIKAL JAYEGA */
+        /* 🌟 CLEAN MOBILE & DESKTOP HEADER */
 header { 
-    padding: 0 16px; 
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    background: transparent !important; 
+    padding: 0 16px !important; 
+    display: flex !important; 
+    align-items: center !important; 
+    justify-content: space-between !important; 
+    background: rgba(9, 10, 15, 0.65) !important; 
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
     border: none !important; 
-    border-bottom: none !important; 
     box-shadow: none !important; 
-    position: relative !important; /* 👈 Ab Logo bhi Ticker ki tarah sath upar scroll ho jayega */
+    position: relative !important; 
     z-index: 1000; 
-    height: 48px; 
+    height: 48px !important; 
 }
 
-/* 👑 TOP RIGHT LUXURY ROTATING HEADER AVATAR (Zero 7-colors, Pure Luxury Ring) */
-.header-avatar-wrap {
-    position: absolute !important;
-    right: 14px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
+/* 👑 HEADER SEARCH & PROFILE AVATAR SIDE-BY-SIDE CONTAINER */
+.header-right-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+}
+
+.header-search-icon-btn {
     width: 36px !important;
     height: 36px !important;
     border-radius: 50% !important;
-    display: none; /* 👈 Default hidden: sirf tab dikhega jab profile se photo set ho! */
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+    transition: transform 0.2s ease !important;
+}
+.header-search-icon-btn:active {
+    transform: scale(0.9) !important;
+}
+.header-search-icon-btn svg {
+    width: 17px !important;
+    height: 17px !important;
+    stroke: #ffffff !important;
+    fill: none !important;
+    stroke-width: 2.2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+.header-avatar-wrap {
+    position: relative !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     cursor: pointer !important;
     background: #000 !important;
     overflow: hidden !important;
     box-shadow: 0 0 14px rgba(0, 242, 254, 0.45) !important;
-    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-    z-index: 1010 !important;
-}
-.header-avatar-wrap:active {
-    transform: translateY(-50%) scale(0.9) !important;
+    flex-shrink: 0 !important;
 }
 
-/* 💫 Ghoomne Wala Ring (Electric Cyan & Silver White) */
 .header-avatar-wrap::before {
     content: '' !important;
     position: absolute !important;
@@ -314,10 +403,6 @@ header {
     height: 150% !important;
     background: conic-gradient(#00f2fe, #ffffff, #0077b6, #ffffff, #00f2fe) !important;
     animation: rotateCyberRing 2.5s linear infinite !important;
-}
-@keyframes rotateCyberRing {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
 }
 
 .header-avatar-inner {
@@ -463,10 +548,10 @@ header {
     100% { background-position: 200% 0; }
 }
 
-/* 🎬 16:9 EXACT CINEMA THUMBNAIL SLIDER (ZERO CROPPING / NO ZOOM) */
+/* 🎬 16:9 EXACT CINEMA THUMBNAIL SLIDER (PERFECT FIT) */
 .slider-container { 
     width: 100%; 
-    height: calc((86vw * 9 / 16) + 10px) !important; /* 👈 Exact 16:9 mathematical height */
+    height: calc((86vw * 9 / 16) + 10px) !important; 
     margin-top: 10px;
     padding-top: 0;
     position: relative; 
@@ -474,35 +559,6 @@ header {
     background: transparent !important; 
     border: none !important;
     touch-action: pan-y;
-}
-
-/* 🌈 AMBIENT GLOW BACKDROP (LOCKED EXACTLY AT GREEN LINE) */
-.slider-backdrop {
-    position: absolute;
-    top: -55px !important; 
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: 325px !important; /* 👈 Green line par lock, channels ke upar bilkul nahi jayega */
-    background-size: cover;
-    background-position: center top;
-    filter: blur(45px) brightness(0.7) saturate(1.8);
-    transition: background-image 0.5s ease-in-out;
-    z-index: 0;
-    pointer-events: none;
-}
-
-.slider-backdrop::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, 
-        rgba(9, 10, 15, 0.75) 0%, 
-        rgba(9, 10, 15, 0.2) 15%, 
-        transparent 35%, 
-        transparent 65%, 
-        #090a0f 100% /* 👈 Green line par aakar cleanly dissolve ho jayega */
-    );
 }
 
 .slider-track { 
@@ -514,7 +570,6 @@ header {
     width: 100%; 
 }
 
-/* 🎬 86% WIDESCREEN POSTER (CLEAN NO-SHADOW EDGE) */
 .slide { 
     min-width: 86% !important; 
     width: 86% !important; 
@@ -537,14 +592,13 @@ header {
     transform: scale(1) !important;
 }
 
-/* 🎬 SHARP CINEMA CORNERS (ZYADA GOLAYI KHATAM) */
 .slide img, .slide-main-img { 
     width: 100% !important;
     height: 100% !important; 
     aspect-ratio: 16 / 9 !important; 
     object-fit: cover !important;
     object-position: center !important;
-    border-radius: 6px !important; /* 👈 Zyada golayi khatam, subtle cinema cut */
+    border-radius: 6px !important; 
     border: 1px solid rgba(255, 255, 255, 0.15) !important; 
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
     position: relative;
@@ -555,17 +609,13 @@ header {
     display: none !important; 
 }
 
-/* 🚫 DOTH (DOTS) MUKAMMAL KHATAM */
-.slider-dots, .dot { 
-    display: none !important; 
-}
-
+/* 🌟 SLIDER DOTS INSIDE POSTER BOTTOM */
 .slider-dots { 
     position: absolute; 
-    bottom: 6px; 
+    bottom: 12px !important; 
     left: 50%; 
     transform: translateX(-50%); 
-    display: flex; 
+    display: flex !important; 
     gap: 6px; 
     z-index: 10; 
 }
@@ -573,8 +623,9 @@ header {
 .dot { 
     width: 6px; 
     height: 6px; 
-    background: rgba(255, 255, 255, 0.35); 
+    background: rgba(255, 255, 255, 0.4); 
     border-radius: 50%; 
+    display: inline-block !important;
     transition: all 0.3s ease; 
 }
 
@@ -1253,6 +1304,13 @@ header {
 }
 .live-cat-scroll::-webkit-scrollbar { display: none; }
 
+.live-cat-scroll::-webkit-scrollbar { display: none; }
+
+/* 🚫 Home aur Live TV dono ke category icons hamesha ke liye hide */
+.home-cat-pill svg, .live-cat-pill svg, .broadcast-live-icon {
+    display: none !important;
+}
+
 .live-cat-pill {
     display: inline-flex;
     align-items: center;
@@ -1365,6 +1423,67 @@ header {
         .channel-title-text { font-size: 10px; margin-top: 5px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; color: #eee; font-weight: 600; padding: 0 2px; }
         .fav-channel-btn { position: absolute; top: -3px; right: 2px; background: rgba(0,0,0,0.85); border: 1px solid #444; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: #888; font-size: 9px; cursor: pointer; z-index: 10; }
         .fav-channel-btn.active { color: var(--primary); background: rgba(229, 9, 20, 0.35); border-color: var(--primary); }
+
+/* 🎛️ 2026 MULTI-QUALITY STREAM SELECTOR BUTTON */
+.hls-quality-selector-wrap {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 99999;
+    display: none; /* HLS levels milne par JS isko 'block' kar degi */
+}
+.hls-quality-btn {
+    background: rgba(14, 18, 28, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+    transition: transform 0.2s;
+}
+.hls-quality-btn:active { transform: scale(0.92); }
+
+/* Quality Dropdown Menu */
+.hls-quality-menu {
+    position: absolute;
+    top: 38px;
+    right: 0;
+    background: rgba(14, 18, 28, 0.96);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+    min-width: 100px;
+}
+.hls-quality-menu.show { display: flex; }
+.hls-q-option {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 6px 12px;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.hls-quality-menu .hls-q-option:active, .hls-quality-menu .hls-q-option.active {
+    background: var(--primary);
+    color: #ffffff;
+}
 
         /* 📺 ORIGINAL NATIVE CHROME PLAYER STYLES */
         .native-chrome-player-box {
@@ -3269,34 +3388,83 @@ header {
         <p style="color:#aaa; font-size:13px; max-width:280px; line-height:1.6;">Hum app ko behtar bana rahe hain. Jald hi live streaming aur movies wapas aayengi!</p>
     </div>
 
-    <!-- SPLASH SCREEN -->
-    <div id="splashScreen">
-        <div class="splash-logo-box"><span class="splash-logo-m">M</span></div>
-        <h1 class="splash-title">MOVIE <span>MASTER</span></h1>
+    <!-- 🎬 NETFLIX-STYLE CINEMATIC SPLASH SCREEN -->
+<div id="splashScreen">
+    <!-- Background Sliding Movie Posters Wall -->
+    <div class="splash-bg-posters" id="splashPostersBg"></div>
+    <div class="splash-dark-overlay"></div>
+
+    <!-- Center Animated Logo & Spinner Box -->
+    <div class="splash-content-box">
+        <div class="logo" style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; transform: scale(1.2);">
+            <!-- Play Logo Icon -->
+            <svg style="height: 36px; width: 36px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(74,222,128,0.6));" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="splashLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4ade80" />
+                        <stop offset="100%" stop-color="#facc15" />
+                    </linearGradient>
+                </defs>
+                <rect x="64" y="96" width="384" height="320" rx="64" fill="none" stroke="url(#splashLogoGrad)" stroke-width="36" stroke-linecap="round"/>
+                <line x1="300" y1="96" x2="360" y2="96" stroke="url(#splashLogoGrad)" stroke-width="32" stroke-linecap="round"/>
+                <polygon points="210,170 340,256 210,342" fill="url(#splashLogoGrad)" stroke="url(#splashLogoGrad)" stroke-linejoin="round"/>
+            </svg>
+            <!-- MOVIE MASTER TEXT -->
+            <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; filter: drop-shadow(0 0 15px rgba(229,9,20,0.6));">
+                <span style="color: #ffffff;">MOVIE </span>
+                <span style="background: linear-gradient(135deg, #ff1a40, #e50914); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">MASTER</span>
+            </span>
+        </div>
         <p class="splash-subtitle">Live TV & Movies</p>
         <div class="yt-spinner-box"><div class="yt-spinner"></div></div>
-        <div class="splash-footer">Powered by <b>Hamza</b></div>
     </div>
+    <div class="splash-footer">Powered by <b>Hamza</b></div>
+</div>
 
-    <script>
-        (function() {
-            var s = document.getElementById('splashScreen');
-            // 🚀 Agar app rotate ho ya back ho, Splash Screen ko 0ms par foran band karo
-            if (sessionStorage.getItem('mm_splash_loaded')) {
-                if (s) { s.style.display = 'none'; s.classList.add('hide'); }
-                return;
-            }
-            sessionStorage.setItem('mm_splash_loaded', 'true');
-            function hideSplashNow() {
-                if (s && s.style.display !== 'none') {
-                    s.classList.add('hide');
-                    setTimeout(function() { s.style.display = 'none'; }, 350);
+<script>
+    (function() {
+        // 🎬 Dynamic Pakistani Dramas & Movies Background Posters for Splash Screen
+        window.addEventListener('DOMContentLoaded', function() {
+            const posterBgContainer = document.getElementById('splashPostersBg');
+            if (posterBgContainer) {
+                const cinematicPosters = [
+                    "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=80",
+                    "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&auto=format&fit=crop&q=80",
+                    "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&auto=format&fit=crop&q=80",
+                    "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&auto=format&fit=crop&q=80",
+                    "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=500&auto=format&fit=crop&q=80",
+                    "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=500&auto=format&fit=crop&q=80"
+                ];
+                let html = '';
+                for (let i = 0; i < 9; i++) {
+                    let pUrl = cinematicPosters[i % cinematicPosters.length];
+                    try {
+                        if (window.sliders && window.sliders[i] && window.sliders[i].img) {
+                            pUrl = window.sliders[i].img;
+                        }
+                    } catch(e){}
+                    html += `<img src="${pUrl}" class="splash-poster-item" alt="Poster">`;
                 }
+                posterBgContainer.innerHTML = html;
             }
-            setTimeout(hideSplashNow, 1200);
-            window.addEventListener('DOMContentLoaded', function() { setTimeout(hideSplashNow, 800); });
-        })();
-    </script>
+        });
+
+        var s = document.getElementById('splashScreen');
+        if (sessionStorage.getItem('mm_splash_loaded')) {
+            if (s) { s.style.display = 'none'; s.classList.add('hide'); }
+            return;
+        }
+        sessionStorage.setItem('mm_splash_loaded', 'true');
+        function hideSplashNow() {
+            if (s && s.style.display !== 'none') {
+                s.classList.add('hide');
+                setTimeout(function() { s.style.display = 'none'; }, 500);
+            }
+        }
+        setTimeout(hideSplashNow, 1400);
+        window.addEventListener('DOMContentLoaded', function() { setTimeout(hideSplashNow, 900); });
+    })();
+</script>
 
 <!-- 📍 VEHARI EXCLUSIVE GPS LOCK OVERLAY (RESTORED CARD) -->
     <div id="vehariGpsLockScreen">
@@ -3386,58 +3554,64 @@ header {
         })();
     </script>
 
-    <!-- 💻 RESPONSIVE HEADER (MOBILE + DESKTOP CINEMA MENU) -->
-    <header>
-        <div class="logo" onclick="window.showNav('homePage')">
-            <!-- 🌟 CLEAN TEXT LOGO (NO ICON - RED MASTER) -->
-            <svg style="height:34px; width:auto; overflow:visible;" viewBox="0 0 220 40" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="mmRedTextGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#ff1a40" />
-                        <stop offset="100%" stop-color="#e50914" />
-                    </linearGradient>
-                    <filter id="mmTextGlow" x="-20%" y="-20%" width="140%" height="140%">
-                        <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#e50914" flood-opacity="0.5"/>
-                    </filter>
-                </defs>
-                <g filter="url(#mmTextGlow)" text-anchor="middle">
-                    <text x="110" y="28" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="24" letter-spacing="1.5">
-                        <tspan fill="#ffffff">MOVIE </tspan>
-                        <tspan fill="url(#mmRedTextGrad)">MASTER</tspan>
-                    </text>
-                </g>
-            </svg>
-        </div>
+<!-- 💻 RESPONSIVE HEADER (MOBILE + DESKTOP CINEMA MENU) -->
+<header>
+    <div class="logo" onclick="window.showNav('homePage')" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+        <!-- 🎬 Left Side Custom Play Logo Icon -->
+        <svg style="height: 28px; width: 28px; flex-shrink: 0;" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4ade80" />
+                    <stop offset="100%" stop-color="#facc15" />
+                </linearGradient>
+            </defs>
+            <rect x="64" y="96" width="384" height="320" rx="64" fill="none" stroke="url(#logoGrad)" stroke-width="36" stroke-linecap="round"/>
+            <line x1="300" y1="96" x2="360" y2="96" stroke="url(#logoGrad)" stroke-width="32" stroke-linecap="round"/>
+            <polygon points="210,170 340,256 210,342" fill="url(#logoGrad)" stroke="url(#logoGrad)" stroke-linejoin="round"/>
+        </svg>
 
-        <!-- 🖥️ DESKTOP ONLY TOP NAV LINKS (MOBILE PAR KHUD CHUP JAYENGE) -->
-        <nav class="desktop-nav-menu">
-            <div class="desktop-nav-link active" id="deskNavHome" onclick="window.showNav('homePage')">
-                <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.5z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                <span>Home</span>
-            </div>
-            <div class="desktop-nav-link" id="deskNavLive" onclick="window.showNav('livePage')">
-                <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2.5"/><polyline points="17 2 12 7 7 2"/></svg>
-                <span>Live TV</span>
-            </div>
-            <div class="desktop-nav-link" id="deskNavSearch" onclick="window.showNav('searchPage')">
-                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-                <span>Search</span>
-            </div>
-            <div class="desktop-nav-link" id="deskNavFav" onclick="window.showNav('favPage')">
-                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                <span>Favorites</span>
-            </div>
-        </nav>
+        <!-- 🌟 MOVIE MASTER TEXT -->
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; font-size: 15px; letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap;">
+            <span style="color: #ffffff;">MOVIE </span>
+            <span style="background: linear-gradient(135deg, #ff1a40, #e50914); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">MASTER</span>
+        </span>
+    </div>
 
-        <!-- Right Side Avatar & Profile -->
-        <div style="display:flex; align-items:center; gap:12px;">
-            <div class="header-avatar-wrap" id="headerAvatarBtn" onclick="window.showNav('profilePage')" title="My Profile">
-                <div class="header-avatar-inner">
-                    <img id="headerAvatarImg" alt="Profile">
-                </div>
-            </div>
+    <!-- 🖥️ DESKTOP ONLY TOP NAV LINKS (MOBILE PAR KHUD CHUP JAYENGE) -->
+    <nav class="desktop-nav-menu">
+        <div class="desktop-nav-link active" id="deskNavHome" onclick="window.showNav('homePage')">
+            <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.5z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
         </div>
-    </header>
+        <div class="desktop-nav-link" id="deskNavLive" onclick="window.showNav('livePage')">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2.5"/><polyline points="17 2 12 7 7 2"/></svg>
+            <span>Live TV</span>
+        </div>
+        <div class="desktop-nav-link" id="deskNavSearch" onclick="window.showNav('searchPage')">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+            <span>Search</span>
+        </div>
+        <div class="desktop-nav-link" id="deskNavFav" onclick="window.showNav('favPage')">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>Favorites</span>
+        </div>
+    </nav>
+
+    <!-- 🔍 Top Right Search & Profile Avatar Side-by-Side Area -->
+<div class="header-right-actions">
+    <!-- Header Search Icon -->
+    <div class="header-search-icon-btn" onclick="window.showNav('searchPage')" title="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+    </div>
+
+    <!-- Profile Avatar (Agar photo hogi tabhi dikhegi, code niche handle kar raha hai) -->
+    <div class="header-avatar-wrap" id="headerAvatarBtn" onclick="window.showNav('profilePage')" title="My Profile" style="display:none;">
+        <div class="header-avatar-inner">
+            <img id="headerAvatarImg" alt="Profile">
+        </div>
+    </div>
+</div>
+</header>
 
     <!-- 1. HOME PAGE -->
     <div id="homePage" class="page" style="position:relative;">
@@ -4001,8 +4175,15 @@ header {
             <span id="playingTitle" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:80%; font-size:14px; font-weight:700;">Playing</span>
         </div>
         
-        <!-- Video Player -->
-        <div id="moviePlayerWrapper" class="native-chrome-player-box"></div>
+        <!-- Video Player Container with Quality Switcher -->
+    <div id="moviePlayerWrapper" class="native-chrome-player-box">
+        <div id="hlsQualityWrap" class="hls-quality-selector-wrap">
+            <button class="hls-quality-btn" onclick="window.toggleHlsQualityMenu(event)">
+                <i class="fa fa-cog" style="color:var(--primary);"></i> <span id="currentQualityLabel">Auto (HD)</span>
+            </button>
+            <div id="hlsQualityMenu" class="hls-quality-menu"></div>
+        </div>
+    </div>
         
         <!-- 1. Title, Views & Buttons -->
         <div id="movieDetailsArea" class="movie-details-box"></div>
@@ -4049,13 +4230,13 @@ header {
                 <span>Live TV</span>
             </div>
 
-            <!-- 3. Search (Minimalist Precision Lens SVG) -->
-            <div class="nav-item" onclick="window.showNav('searchPage', this)">
-                <div class="nav-icon-wrap">
-                    <svg viewBox="0 0 24 24" class="nav-svg"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-                </div>
-                <span>Search</span>
-            </div>
+            <!-- 👑 VIP Pass Navigation Tab -->
+<div class="nav-item" onclick="document.getElementById('vipLockModal').style.display='flex'">
+    <div class="nav-icon-wrap">
+        <svg viewBox="0 0 24 24" class="nav-svg" style="stroke: #ffd700; fill: rgba(255, 215, 0, 0.2);"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg>
+    </div>
+    <span style="color: #ffd700; font-weight: 800;">VIP Pass</span>
+</div>
 
             <!-- 4. Favorites (Sleek Curvature Heart SVG) -->
             <div class="nav-item" onclick="window.showNav('favPage', this)">
@@ -4119,100 +4300,61 @@ header {
         };
 
         // 🌟 AUTO-DETECT CARD RATIO (POSTER VS YOUTUBE)
-        window.checkCardRatio = (img) => {
-            const apply = () => {
-                if (img.naturalWidth && img.naturalHeight && (img.naturalWidth / img.naturalHeight > 1.2)) {
-                    const card = img.closest('.card-rect');
-                    if (card) card.classList.add('is-landscape');
-                }
-            };
-            if (img.complete) apply();
-            else img.onload = apply;
-        };
+window.checkCardRatio = (img) => {
+    const apply = () => {
+        if (img.naturalWidth && img.naturalHeight && (img.naturalWidth / img.naturalHeight > 1.2)) {
+            const card = img.closest('.card-rect');
+            if (card) card.classList.add('is-landscape');
+        }
+    };
+    if (img.complete) apply();
+    else img.onload = apply;
+};
 
-        window.renderMovieCard = (m, isGrid = false) => {
-            const rawViews = parseInt(m.views) || 1;
-            const viewCount = rawViews >= 1000 ? (rawViews / 1000).toFixed(1).replace('.0', '') + 'k' : rawViews;
-            const isYt = m.thumb && (m.thumb.includes('ytimg') || m.thumb.includes('youtube') || m.thumb.includes('hqdefault'));
-            
-            // 🌟 AUTO-CONVERT TO TRUE 1080p FULL HD THUMBNAIL
-            let hdThumb = m.thumb || '';
-            if (hdThumb.includes('ytimg.com') || hdThumb.includes('youtube.com')) {
-                // Low-res (320x180) ko direct 1080p Full HD (maxresdefault) mein badlo
-                hdThumb = hdThumb.replace(/\/(default|mqdefault|hqdefault|sddefault)\.jpg/i, '/maxresdefault.jpg');
-            }
+window.renderMovieCard = (m, isGrid = false) => {
+    const rawViews = parseInt(m.views) || 1;
+    const viewCount = rawViews >= 1000 ? (rawViews / 1000).toFixed(1).replace('.0', '') + 'k' : rawViews;
+    const isYt = m.thumb && (m.thumb.includes('ytimg') || m.thumb.includes('youtube') || m.thumb.includes('hqdefault'));
+    
+    let hdThumb = m.thumb || '';
+    if (hdThumb.includes('ytimg.com') || hdThumb.includes('youtube.com')) {
+        hdThumb = hdThumb.replace(/\/(default|mqdefault|hqdefault|sddefault)\.jpg/i, '/maxresdefault.jpg');
+    }
 
-            const rawTitle = m.title || m.name || '';
-            
-            // 🔴 SMART LIVE BADGE: Agar Admin se Tick lagaya to aayega, Untick kiya to 100% HATEGA!
-            const mLiveUrl = String(m.url || '').trim();
-            const isLiveChannelLink = (window.allChannels || []).some(c => c && c.url && String(c.url).trim() === mLiveUrl);
-            const isLive = (m.isLive !== undefined) 
-                ? (m.isLive === true) 
-                : (isLiveChannelLink || /\b(live)\b|\[live\]|\(live\)/i.test(rawTitle));
-            
-            // 👑 SMART AUTO-VIP MATCH (Agar Live TV Channel VIP hai to Home Card par bhi VIP aayega!)
-            const userHasVip = typeof window.isUserVIPActive === 'function' && window.isUserVIPActive();
-            const mCleanTitle = String(rawTitle).toLowerCase().trim();
+    const rawTitle = m.title || m.name || '';
+    const mLiveUrl = String(m.url || '').trim();
+    const isLiveChannelLink = (window.allChannels || []).some(c => c && c.url && String(c.url).trim() === mLiveUrl);
+    const isLive = (m.isLive !== undefined) ? (m.isLive === true) : (isLiveChannelLink || /\b(live)\b|\[live\]|\(live\)/i.test(rawTitle));
+    
+    const userHasVip = typeof window.isUserVIPActive === 'function' && window.isUserVIPActive();
+    const mCleanTitle = String(rawTitle).toLowerCase().trim();
 
-            const isChannelVipMatch = (window.allChannels || []).some(c => {
-                if (!c) return false;
-                const cUrl = String(c.url || '').trim();
-                const cTitle = String(c.title || c.name || '').toLowerCase().trim();
-                
-                // Link match kare YA Title match kare (jaise Tensport)
-                const isUrlMatch = mLiveUrl && cUrl && (mLiveUrl === cUrl);
-                const isTitleMatch = mCleanTitle && cTitle && (mCleanTitle === cTitle || mCleanTitle.includes(cTitle) || cTitle.includes(mCleanTitle));
-                
-                const chanIsVip = (c.isVip === true) || /\b(vip)\b|\[vip\]|\(vip\)/i.test(c.title || c.name || '');
-                return (isUrlMatch || isTitleMatch) && chanIsVip;
-            });
+    const isChannelVipMatch = (window.allChannels || []).some(c => {
+        if (!c) return false;
+        const cUrl = String(c.url || '').trim();
+        const cTitle = String(c.title || c.name || '').toLowerCase().trim();
+        const isUrlMatch = mLiveUrl && cUrl && (mLiveUrl === cUrl);
+        const isTitleMatch = mCleanTitle && cTitle && (mCleanTitle === cTitle || mCleanTitle.includes(cTitle) || cTitle.includes(mCleanTitle));
+        const chanIsVip = (c.isVip === true) || /\b(vip)\b|\[vip\]|\(vip\)/i.test(c.title || c.name || '');
+        return (isUrlMatch || isTitleMatch) && chanIsVip;
+    });
 
-            // Agar Movie khud VIP ho YA Live Channel se link match kar jaye -> VIP BADGE 100% AAYEGA!
-            const isMovieVip = (m.isVip === true) || isChannelVipMatch || m.isVipSeries || /\b(vip)\b|\[vip\]|\(vip\)/i.test(rawTitle);
-            const isVip = !userHasVip && isMovieVip;
+    const isMovieVip = (m.isVip === true) || isChannelVipMatch || m.isVipSeries || /\b(vip)\b|\[vip\]|\(vip\)/i.test(rawTitle);
+    const isVip = !userHasVip && isMovieVip;
 
-            return `
-                <div class="card-rect ${isGrid ? 'grid-item' : ''} ${isYt ? 'is-landscape' : ''}" onclick="window.playMovie('${m.id}')">
-                    <div class="card-img-wrap">
-                        <img src="${m.thumb}" alt="${rawTitle}" loading="eager" decoding="async" onload="window.checkCardRatio(this)">
-                        
-                        <!-- 👑 Direct Gold VIP Badge -->
-                        ${isVip ? `
-                            <div class="card-vip-badge">
-                                <svg viewBox="0 0 24 24" class="vip-badge-crown"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg>
-                                <span class="vip-badge-text">VIP</span>
-                            </div>
-                        ` : ''}
-
-                        <!-- 🔴 Purana Live Badge (Green Dot) -->
-                        ${isLive ? `
-                            <div class="card-live-badge"><span class="live-pulse-dot"></span><span>LIVE</span></div>
-                        ` : ''}
-
-                        <!-- 🎬 2026 Cyber-Glass Episodes Badge With Vector SVG -->
-                        ${m.episodes && m.episodes.length > 1 ? `
-                            <div class="card-ep-count-badge">
-                                <svg viewBox="0 0 24 24" class="ep-badge-svg"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 8 16 12 10 16 10 8" fill="#00f2fe"/></svg>
-                                <span>${m.episodes.length} EPISODES</span>
-                            </div>
-                        ` : (rawTitle.match(/[\s\-\_\(\[]*(?:ep|episode|part|e)\s*[\.\:\#\-]?\s*(\d+)[\)\]]?/i) ? `
-                            <div class="card-ep-single-badge">
-                                <svg viewBox="0 0 24 24" class="ep-badge-svg"><polygon points="6 4 20 12 6 20 6 4" fill="#00f2fe"/></svg>
-                                <span>EP ${rawTitle.match(/[\s\-\_\(\[]*(?:ep|episode|part|e)\s*[\.\:\#\-]?\s*(\d+)[\)\]]?/i)[1]}</span>
-                            </div>
-                        ` : '')}
-                    </div>
-                    <div class="card-rect-info" style="padding-top:4px; text-align:center;">
-                        <p style="font-size:11px; font-weight:700; color:#f0f0f5; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0 0 2px;">
-                            ${rawTitle}
-                        </p>
-                        <p style="font-size:10px; font-weight:600; color:#888; text-align:center; letter-spacing:0.3px; margin:0;">
-                            ${viewCount} Views
-                        </p>
-                    </div>
-                </div>`;
-        };
+    return `
+        <div class="card-rect ${isGrid ? 'grid-item' : ''} ${isYt ? 'is-landscape' : ''}" onclick="window.playMovie('${m.id}')">
+            <div class="card-img-wrap">
+                <img src="${m.thumb}" alt="${rawTitle}" loading="eager" decoding="async" onload="window.checkCardRatio(this)">
+                ${isVip ? `<div class="card-vip-badge"><svg viewBox="0 0 24 24" class="vip-badge-crown"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg><span class="vip-badge-text">VIP</span></div>` : ''}
+                ${isLive ? `<div class="card-live-badge"><span class="live-pulse-dot"></span><span>LIVE</span></div>` : ''}
+            </div>
+            <div class="card-rect-info" style="padding-top:4px; text-align:center;">
+                <p style="font-size:11px; font-weight:700; color:#f0f0f5; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0 0 2px;">${rawTitle}</p>
+                <p style="font-size:10px; font-weight:600; color:#888; text-align:center; letter-spacing:0.3px; margin:0;">${viewCount} Views</p>
+            </div>
+        </div>`;
+};
         
         // 📺 SMART CHANNEL ENGINE
         window.renderChannelItem = (c) => {
@@ -4381,43 +4523,28 @@ header {
         };
 
         // 🍏 SMART VECTOR CATEGORY BAR ENGINE
-        window.renderHomeCategoryBar = (categoriesList) => {
-            const bar = document.getElementById('homeCategoryBar');
-            if (!bar) return;
+window.renderHomeCategoryBar = (categoriesList) => {
+    const bar = document.getElementById('homeCategoryBar');
+    if (!bar) return;
 
-            const getCatIconSvg = (name) => {
-                const n = (name || '').toLowerCase();
-                if (n.includes('trend')) {
-                    return `<svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`;
-                } else if (n.includes('sport') || n.includes('cricket')) {
-                    return `<svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.45 1-1 1H8v4h8v-4h-1c-.55 0-1-.45-1-1v-2.34M7 4h10v6a5 5 0 0 1-10 0V4z"/></svg>`;
-                } else if (n.includes('anim')) {
-                    return `<svg viewBox="0 0 24 24"><polygon points="12 2 15 8 21 9 17 14 18 20 12 17 6 20 7 14 3 9 9 8 12 2"/></svg>`;
-                } else {
-                    return `<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>`;
-                }
-            };
+    let html = `
+        <div class="home-cat-pill ${window.activeHomeCategory === 'all' ? 'active' : ''}" onclick="window.filterHomeCategory('all', this)">
+            <span>All</span>
+        </div>`;
 
-            let html = `
-                <div class="home-cat-pill ${window.activeHomeCategory === 'all' ? 'active' : ''}" onclick="window.filterHomeCategory('all', this)">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor"/></svg>
-                    <span>All</span>
-                </div>`;
-
-            categoriesList.forEach(cName => {
-                const isActive = (window.activeHomeCategory || '').toLowerCase() === cName.toLowerCase();
-                html += `
-                    <div class="home-cat-pill ${isActive ? 'active' : ''}" onclick="window.filterHomeCategory('${cName.replace(/'/g, "\\'")}', this)">
-                        ${getCatIconSvg(cName)}
-                        <span>${cName}</span>
-                    </div>`;
-            });
-            bar.innerHTML = html;
-            try {
-                localStorage.setItem('mm_cached_categories_html', html);
-                localStorage.setItem('mm_cached_cat_names', JSON.stringify(categoriesList));
-            } catch(e){}
-        };
+    categoriesList.forEach(cName => {
+        const isActive = (window.activeHomeCardCategory || window.activeHomeCategory || '').toLowerCase() === cName.toLowerCase();
+        html += `
+            <div class="home-cat-pill ${isActive ? 'active' : ''}" onclick="window.filterHomeCategory('${cName.replace(/'/g, "\\'")}', this)">
+                <span>${cName}</span>
+            </div>`;
+    });
+    bar.innerHTML = html;
+    try {
+        localStorage.setItem('mm_cached_categories_html', html);
+        localStorage.setItem('mm_cached_cat_names', JSON.stringify(categoriesList));
+    } catch(e){}
+};
 
         // 🚀 100% CRASH-PROOF DATA CONVERTER (GLOBAL)
         window.safeConvertList = (raw) => {
@@ -5158,43 +5285,70 @@ header {
             }
 
             // 2. Chrome Native Default HTML5 Video Player
-            const videoEl = document.createElement('video');
-            videoEl.setAttribute('controls', '');
-            videoEl.setAttribute('autoplay', '');
-            videoEl.setAttribute('playsinline', '');
-            videoEl.setAttribute('webkit-playsinline', '');
-            container.appendChild(videoEl);
+    const videoEl = document.createElement('video');
+    videoEl.setAttribute('controls', '');
+    videoEl.setAttribute('autoplay', '');
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('webkit-playsinline', '');
+    container.appendChild(videoEl);
 
-            if (url.includes('.m3u8')) {
-                if (Hls.isSupported()) {
-                    const hls = new Hls({ enableWorker: true });
-                    currentHls = hls;
-                    hls.loadSource(url);
-                    hls.attachMedia(videoEl);
-                    hls.on(Hls.Events.MANIFEST_PARSED, () => { 
-                        videoEl.play().catch(() => {}); 
-                    });
-                } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
-                    videoEl.src = url;
-                    videoEl.play().catch(() => {});
-                }
-            } else {
-                videoEl.src = url;
+    const qWrap = container.querySelector('#hlsQualityWrap');
+    const qMenu = container.querySelector('#hlsQualityMenu');
+
+    if (url.includes('.m3u8')) {
+        if (Hls.isSupported()) {
+            const hls = new Hls({ enableWorker: true });
+            currentHls = hls;
+            hls.loadSource(url);
+            hls.attachMedia(videoEl);
+
+            hls.on(Hls.Events.MANIFEST_PARSED, (event, data) => {
                 videoEl.play().catch(() => {});
-            }
+                const levels = hls.levels;
+                if (levels && levels.length > 1 && qWrap && qMenu) {
+                    qWrap.style.display = 'block';
+                    let menuHtml = `<button class="hls-q-option active" onclick="window.setHlsQuality(-1, 'Auto (HD)')">Auto</button>`;
+                    levels.forEach((lvl, index) => {
+                        const heightName = lvl.height ? `${lvl.height}p` : `Quality ${index + 1}`;
+                        menuHtml += `<button class="hls-q-option" onclick="window.setHlsQuality(${index}, '${heightName}')">${heightName}</button>`;
+                    });
+                    qMenu.innerHTML = menuHtml;
+                }
+            });
+        } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
+            videoEl.src = url;
+            videoEl.play().catch(() => {});
         }
+    } else {
+        videoEl.src = url;
+        videoEl.play().catch(() => {});
+    }
+}
 
-        // 👑 REAL 30-DAY VIP CHECK ENGINE
-        window.isUserVIPActive = () => {
-            const expiry = localStorage.getItem('mm_vip_expiry');
-            if (!expiry) return false;
-            if (Date.now() > parseInt(expiry)) {
-                localStorage.removeItem('mm_vip_expiry');
-                localStorage.removeItem('mm_vip_code');
-                return false;
-            }
-            return true;
-        };
+// 🎛️ Quality Menu Toggle and Switch Functions
+window.toggleHlsQualityMenu = (e) => {
+    if (e) e.stopPropagation();
+    const menu = e.currentTarget.nextElementSibling;
+    if (menu) menu.classList.toggle('show');
+};
+
+window.setHlsQuality = (levelIndex, label) => {
+    if (currentHls) {
+        currentHls.currentLevel = levelIndex; 
+    }
+    const labelEl = document.getElementById('currentQualityLabel');
+    if (labelEl) labelEl.innerText = label;
+
+    document.querySelectorAll('.hls-q-option').forEach(btn => btn.classList.remove('active'));
+    if (event && event.target) event.target.classList.add('active');
+
+    const menu = document.getElementById('hlsQualityMenu');
+    if (menu) menu.classList.remove('show');
+};
+
+document.addEventListener('click', () => {
+    document.querySelectorAll('.hls-quality-menu').forEach(m => m.classList.remove('show'));
+});
 
         window.playLive = (url, title, id) => {
             // 🛑 AGAR PEHLE SE KOI CHOTI SCREEN CHAL RAHI HO TOH FORAN BAND KARO!
@@ -5638,58 +5792,72 @@ header {
         }
 
         function updateSliderPosition(animate = true) {
-            const track = document.getElementById('sliderTrack');
-            if (!track || !window.sliders || !window.sliders.length) return;
+    const track = document.getElementById('sliderTrack');
+    if (!track || !window.sliders || !window.sliders.length) return;
 
-            const total = window.sliders.length;
-            const isPC = window.innerWidth >= 992;
-            const isLandscape = !isPC && (window.innerWidth > window.innerHeight) && (window.innerWidth > 500);
+    const total = window.sliders.length;
+    const isPC = window.innerWidth >= 992;
+    const isLandscape = !isPC && (window.innerWidth > window.innerHeight) && (window.innerWidth > 500);
 
-            let slideWidth = 86;
-            let baseCenter = 7;
+    let slideWidth = 86;
+    let baseCenter = 7;
 
-            if (isPC) {
-                slideWidth = 58;
-                baseCenter = 21;
-            } else if (isLandscape) {
-                slideWidth = 32;
-                baseCenter = 34;
+    if (isPC) {
+        slideWidth = 58;
+        baseCenter = 21;
+    } else if (isLandscape) {
+        slideWidth = 32;
+        baseCenter = 34;
+    }
+
+    track.style.transition = animate ? 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
+    track.style.transform = `translateX(calc(${baseCenter}% - ${sliderCurrentIndex * slideWidth}%))`;
+
+    // Active Class for slides
+    const slides = track.querySelectorAll('.slide');
+    slides.forEach((s, idx) => s.classList.toggle('active-slide', idx === sliderCurrentIndex));
+
+    // 🌟 UPDATE DOTS PAGINATION
+    let realIdx = (sliderCurrentIndex - 2 + total) % total;
+    const dotsContainer = document.getElementById('sliderDots');
+    if (dotsContainer) {
+        if (total <= 1) {
+            dotsContainer.innerHTML = '';
+        } else {
+            let dotsHtml = '';
+            for (let i = 0; i < total; i++) {
+                dotsHtml += `<div class="dot ${i === realIdx ? 'active' : ''}"></div>`;
             }
+            dotsContainer.innerHTML = dotsHtml;
+        }
+    }
 
-            track.style.transition = animate ? 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
-            track.style.transform = `translateX(calc(${baseCenter}% - ${sliderCurrentIndex * slideWidth}%))`;
+    // Ambient Glow Update
+    const backdrop = document.getElementById('sliderBackdrop');
+    if (backdrop && total > 0) {
+        if (window.sliders[realIdx]) {
+            backdrop.style.backgroundImage = `url('${window.sliders[realIdx].img}')`;
+        }
+    }
 
-            // Active Class
-            const slides = track.querySelectorAll('.slide');
-            slides.forEach((s, idx) => s.classList.toggle('active-slide', idx === sliderCurrentIndex));
-
-            // Ambient Glow Update
-            const backdrop = document.getElementById('sliderBackdrop');
-            if (backdrop && total > 0) {
-                let realIdx = (sliderCurrentIndex - 2 + total) % total;
-                if (window.sliders[realIdx]) {
-                    backdrop.style.backgroundImage = `url('${window.sliders[realIdx].img}')`;
+    // 🛡️ Safety fallback unlock
+    if (animate) {
+        if (sliderTransitionTimeout) clearTimeout(sliderTransitionTimeout);
+        sliderTransitionTimeout = setTimeout(() => {
+            isSliderTransitioning = false;
+            const totalReal = window.sliders ? window.sliders.length : 0;
+            if (totalReal > 1) {
+                if (sliderCurrentIndex >= totalReal + 2) {
+                    sliderCurrentIndex = 2;
+                    updateSliderPosition(false);
+                } else if (sliderCurrentIndex <= 1) {
+                    sliderCurrentIndex = totalReal + 1;
+                    updateSliderPosition(false);
                 }
             }
-
-            // 🛡️ Safety fallback unlock
-            if (animate) {
-                if (sliderTransitionTimeout) clearTimeout(sliderTransitionTimeout);
-                sliderTransitionTimeout = setTimeout(() => {
-                    isSliderTransitioning = false;
-                    const totalReal = window.sliders ? window.sliders.length : 0;
-                    if (totalReal > 1) {
-                        if (sliderCurrentIndex >= totalReal + 2) {
-                            sliderCurrentIndex = 2;
-                            updateSliderPosition(false);
-                        } else if (sliderCurrentIndex <= 1) {
-                            sliderCurrentIndex = totalReal + 1;
-                            updateSliderPosition(false);
-                        }
-                    }
-                }, 580);
-            }
-        }
+        }, 580);
+    }
+}
 
         function slideNext() {
             if (isSliderTransitioning || !window.sliders || window.sliders.length <= 1) return;
@@ -5938,42 +6106,52 @@ header {
         };
 
         window.showNav = (id, el, pushState = true) => {
-        
-        try { sessionStorage.setItem('mm_current_active_nav', id); } catch(e){}
-            document.querySelectorAll('.page, .full-page').forEach(p => p.style.display = 'none');
-            document.getElementById(id).style.display = id === 'livePage' ? 'flex' : 'block';
+    try { sessionStorage.setItem('mm_current_active_nav', id); } catch(e){}
+    document.querySelectorAll('.page, .full-page').forEach(p => p.style.display = 'none');
+    document.getElementById(id).style.display = id === 'livePage' ? 'flex' : 'block';
 
-const hdr = document.querySelector('header'); if (hdr) hdr.style.display = (id === 'homePage' || id === 'livePage') ? 'flex' : 'none';
-                    // 🔄 MOBILE + DESKTOP MENU ACTIVE SYNC
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.querySelectorAll('.desktop-nav-link').forEach(n => n.classList.remove('active'));
+    const hdr = document.querySelector('header'); 
+    if (hdr) hdr.style.display = (id === 'homePage' || id === 'livePage') ? 'flex' : 'none';
 
-            if (id === 'homePage') {
-                const m = document.querySelectorAll('.nav-item')[0]; if (m) m.classList.add('active');
-                const d = document.getElementById('deskNavHome'); if (d) d.classList.add('active');
-            } else if (id === 'livePage') {
-                const m = document.querySelectorAll('.nav-item')[1]; if (m) m.classList.add('active');
-                const d = document.getElementById('deskNavLive'); if (d) d.classList.add('active');
-            } else if (id === 'searchPage') {
-                const m = document.querySelectorAll('.nav-item')[2]; if (m) m.classList.add('active');
-                const d = document.getElementById('deskNavSearch'); if (d) d.classList.add('active');
-            } else if (id === 'favPage') {
-                const m = document.querySelectorAll('.nav-item')[3]; if (m) m.classList.add('active');
-                const d = document.getElementById('deskNavFav'); if (d) d.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.desktop-nav-link').forEach(n => n.classList.remove('active'));
+
+    if (id === 'homePage') {
+        const m = document.querySelectorAll('.nav-item')[0]; if (m) m.classList.add('active');
+        const d = document.getElementById('deskNavHome'); if (d) d.classList.add('active');
+    } else if (id === 'livePage') {
+        const m = document.querySelectorAll('.nav-item')[1]; if (m) m.classList.add('active');
+        const d = document.getElementById('deskNavLive'); if (d) d.classList.add('active');
+
+        // 🚀 AUTO-PLAY FIRST LIVE TV CHANNEL (Agar pehle se kuch play na ho raha ho)
+        setTimeout(() => {
+            const playerWrapper = document.getElementById('livePlayerWrapper');
+            const hasActiveVideo = playerWrapper && (playerWrapper.querySelector('video') || playerWrapper.querySelector('iframe'));
+            if (!hasActiveVideo && window.allChannels && window.allChannels.length > 0) {
+                const firstChan = window.allChannels[0];
+                if (firstChan && firstChan.url) {
+                    window.playLive(firstChan.url, firstChan.title || firstChan.name || 'Live Channel', firstChan.id);
+                }
             }
+        }, 100);
 
-            if (id === 'favPage') window.renderFavoritesPage();
-            if (pushState && id !== 'homePage') window.history.pushState({ page: id }, '');
-        };
+    } else if (id === 'favPage') {
+        const m = document.querySelectorAll('.nav-item')[3]; if (m) m.classList.add('active');
+        const d = document.getElementById('deskNavFav'); if (d) d.classList.add('active');
+    }
 
-        window.openViewAll = (cat) => {
-            window.showNav('viewAllPage');
-            window.history.pushState({ page: 'viewAll' }, '');
-            document.getElementById('viewAllTitle').innerText = cat;
-            const catMovies = window.allMovies.filter(m => (m.category || '').trim().toLowerCase() === cat.trim().toLowerCase());
-            const groupedList = window.groupMoviesBySeries(catMovies);
-            document.getElementById('viewAllGrid').innerHTML = groupedList.map(m => window.renderMovieCard(m, true)).join('');
-        };
+    if (id === 'favPage') window.renderFavoritesPage();
+    if (pushState && id !== 'homePage') window.history.pushState({ page: id }, '');
+};
+
+window.openViewAll = (cat) => {
+    window.showNav('viewAllPage');
+    window.history.pushState({ page: 'viewAll' }, '');
+    document.getElementById('viewAllTitle').innerText = cat;
+    const catMovies = window.allMovies.filter(m => (m.category || '').trim().toLowerCase() === cat.trim().toLowerCase());
+    const groupedList = window.groupMoviesBySeries(catMovies);
+    document.getElementById('viewAllGrid').innerHTML = groupedList.map(m => window.renderMovieCard(m, true)).join('');
+};
 
         // 🎬 100% CLEAN YOUTUBE MINI-PLAYER (HOME VISIBLE + NO BLACK SCREEN)
         let isPipMode = false;
@@ -6486,16 +6664,16 @@ const hdr = document.querySelector('header'); if (hdr) hdr.style.display = (id =
             }
 
             // 👑 4. Top Header Avatar Photo (Sirf tab dikhega jab user profile se photo lagaye!)
-            const headerAvatar = document.getElementById('headerAvatarBtn');
-            const headerImg = document.getElementById('headerAvatarImg');
-            if (headerAvatar && headerImg) {
-                if (profile && profile.photo) {
-                    headerImg.src = profile.photo;
-                    headerAvatar.style.display = 'flex';
-                } else {
-                    headerAvatar.style.display = 'none';
-                }
-            }
+const headerAvatar = document.getElementById('headerAvatarBtn');
+const headerImg = document.getElementById('headerAvatarImg');
+if (headerAvatar && headerImg) {
+    if (profile && profile.photo) {
+        headerImg.src = profile.photo;
+        headerAvatar.style.display = 'flex'; // 👈 Yeh avatar ko show karega
+    } else {
+        headerAvatar.style.display = 'none'; // 👈 Agar photo nahi hai toh chup rahega
+    }
+}
  }; 
  
      // 🔒 2026 MILITARY-GRADE OBFUSCATED VIP UNLOCK ENGINE (ANTI-HACK)
@@ -6966,7 +7144,153 @@ const hdr = document.querySelector('header'); if (hdr) hdr.style.display = (id =
             };
         })();
     </script>
-     
+    
+    <!-- 👤 YOUTUBE & WHATSAPP-STYLE PROFILE SYSTEM (DP CROPPER & TOUCH DRAG) -->
+<script>
+window.tempAvatarData = null;
+
+window.cropState = {
+    img: null,
+    scale: 1,
+    posX: 0,
+    posY: 0,
+    startX: 0,
+    startY: 0,
+    isDragging: false,
+    naturalW: 0,
+    naturalH: 0
+};
+
+window.handleAvatarUpload = (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const modal = document.getElementById('dpCropModal');
+        const cropImg = document.getElementById('dpCropImg');
+        const slider = document.getElementById('dpZoomSlider');
+
+        const image = new Image();
+        image.onload = () => {
+            window.cropState.img = image;
+            window.cropState.naturalW = image.naturalWidth;
+            window.cropState.naturalH = image.naturalHeight;
+            window.cropState.scale = 1;
+            window.cropState.posX = 0;
+            window.cropState.posY = 0;
+            if (slider) slider.value = 1;
+
+            cropImg.src = e.target.result;
+            const stageSize = 260;
+            if (image.naturalWidth > image.naturalHeight) {
+                cropImg.style.height = stageSize + 'px';
+                cropImg.style.width = 'auto';
+            } else {
+                cropImg.style.width = stageSize + 'px';
+                cropImg.style.height = 'auto';
+            }
+
+            window.updateCropTransform();
+            if (modal) modal.style.display = 'flex';
+        };
+        image.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+    event.target.value = '';
+};
+
+window.updateCropTransform = () => {
+    const slider = document.getElementById('dpZoomSlider');
+    const cropImg = document.getElementById('dpCropImg');
+    if (!cropImg) return;
+    const zoom = slider ? parseFloat(slider.value) : 1;
+    window.cropState.scale = zoom;
+    cropImg.style.transform = `translate(calc(-50% + ${window.cropState.posX}px), calc(-50% + ${window.cropState.posY}px)) scale(${zoom})`;
+};
+
+const stage = document.getElementById('dpCropStage');
+if (stage) {
+    const onStart = (clientX, clientY) => {
+        window.cropState.isDragging = true;
+        window.cropState.startX = clientX - window.cropState.posX;
+        window.cropState.startY = clientY - window.cropState.posY;
+    };
+    const onMove = (clientX, clientY) => {
+        if (!window.cropState.isDragging) return;
+        window.cropState.posX = clientX - window.cropState.startX;
+        window.cropState.posY = clientY - window.cropState.startY;
+        window.updateCropTransform();
+    };
+    const onEnd = () => { window.cropState.isDragging = false; };
+
+    stage.addEventListener('touchstart', (e) => { onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    stage.addEventListener('touchmove', (e) => { onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    stage.addEventListener('touchend', onEnd);
+    stage.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+    window.addEventListener('mouseup', onEnd);
+}
+
+window.closeCropModal = () => {
+    const modal = document.getElementById('dpCropModal');
+    if (modal) modal.style.display = 'none';
+};
+
+window.saveCroppedAvatar = () => {
+    const cropImg = document.getElementById('dpCropImg');
+    if (!cropImg || !window.cropState.img) return;
+
+    const canvas = document.createElement('canvas');
+    const size = 320;
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+
+    const stageSize = 260;
+    const ratio = size / stageSize;
+    const renderedW = cropImg.offsetWidth * window.cropState.scale;
+    const renderedH = cropImg.offsetHeight * window.cropState.scale;
+    const drawX = ((stageSize / 2) - (renderedW / 2) + window.cropState.posX) * ratio;
+    const drawY = ((stageSize / 2) - (renderedH / 2) + window.cropState.posY) * ratio;
+
+    ctx.drawImage(window.cropState.img, drawX, drawY, renderedW * ratio, renderedH * ratio);
+    const croppedBase64 = canvas.toDataURL('image/jpeg', 0.9);
+
+    window.tempAvatarData = croppedBase64;
+    const img = document.getElementById('profileAvatarImg');
+    const icon = document.getElementById('profileAvatarIcon');
+    const removeBtn = document.getElementById('profileRemoveBtn');
+
+    if (img) { img.src = croppedBase64; img.style.display = 'block'; }
+    if (icon) { icon.style.display = 'none'; }
+    if (removeBtn) { removeBtn.style.display = 'flex'; }
+
+    window.saveUserProfile();
+    window.closeCropModal();
+};
+
+window.removeProfilePhoto = (event) => {
+    if (event) event.stopPropagation();
+    const existing = JSON.parse(localStorage.getItem('mm_user_profile')) || {};
+    existing.photo = '';
+    window.tempAvatarData = null;
+    localStorage.setItem('mm_user_profile', JSON.stringify(existing));
+
+    const img = document.getElementById('profileAvatarImg');
+    const icon = document.getElementById('profileAvatarIcon');
+    const removeBtn = document.getElementById('profileRemoveBtn');
+    const navAvatarBox = document.getElementById('navAvatarBox');
+
+    if (img) { img.src = ''; img.style.display = 'none'; }
+    if (icon) { icon.style.display = 'block'; }
+    if (removeBtn) { removeBtn.style.display = 'none'; }
+    if (navAvatarBox) {
+        navAvatarBox.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" style="stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+    }
+};
+</script>
+    
      <!-- 💬 OFFICIAL LIVE CHAT & TELEGRAM (ZERO BUBBLE ON NAV BAR) -->
     <script>
         // 💬 Live Chat (Safe External Open + Stay On VIP Screen)
