@@ -1540,12 +1540,15 @@ header {
             flex-shrink: 0;
         }
 
-        .native-chrome-player-box video, .video-fixed-top video {
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: contain !important;
-            background: #000000;
-        }
+        .native-chrome-player-box video, .video-fixed-top video,
+.native-chrome-player-box iframe, .video-fixed-top iframe {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* 👈 True Fullscreen Stretch */
+    background: #000000 !important;
+    position: absolute !important;
+    inset: 0 !important;
+}
 
         .native-chrome-player-box iframe, .video-fixed-top iframe {
             width: 100% !important;
@@ -4968,13 +4971,28 @@ window.renderHomeCategoryBar = (categoriesList) => {
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // 🔄 FORCE LANDSCAPE FULLSCREEN FOR APPCREATOR24 & ANDROID
+        // 🚀 ULTIMATE POWERFUL LANDSCAPE & FULLSCREEN STRETCH ENGINE
 window.forceLandscapeFullscreen = async () => {
     const wrapper = document.getElementById('moviePlayerWrapper') || document.getElementById('livePlayerWrapper');
     if (!wrapper) return;
 
+    // 1. CSS ke zariye container ko 100vh aur 100vw par force karna
+    wrapper.style.position = 'fixed';
+    wrapper.style.inset = '0';
+    wrapper.style.width = '100vw';
+    wrapper.style.height = '100vh';
+    wrapper.style.zIndex = '99999999';
+    wrapper.style.backgroundColor = '#000';
+
+    const vidOrIframe = wrapper.querySelector('video, iframe');
+    if (vidOrIframe) {
+        vidOrIframe.style.width = '100vw';
+        vidOrIframe.style.height = '100vh';
+        vidOrIframe.style.objectFit = 'cover';
+    }
+
     try {
-        // 1. Force Screen Rotation to Landscape
+        // 2. Screen Orientation Lock (Landscape)
         if (screen.orientation && screen.orientation.lock) {
             await screen.orientation.lock('landscape').catch(() => {});
         } else if (screen.lockOrientation) {
@@ -4983,7 +5001,7 @@ window.forceLandscapeFullscreen = async () => {
             screen.webkitLockOrientation('landscape');
         }
 
-        // 2. Request Browser Fullscreen
+        // 3. Browser Fullscreen API
         if (wrapper.requestFullscreen) {
             await wrapper.requestFullscreen();
         } else if (wrapper.webkitRequestFullscreen) {
@@ -4992,9 +5010,26 @@ window.forceLandscapeFullscreen = async () => {
             wrapper.msRequestFullscreen();
         }
     } catch (err) {
-        console.log("Fullscreen / Rotation error: ", err);
+        console.log("Force landscape info: ", err);
     }
 };
+
+// 🛑 Agar user fullscreen se bahar aaye toh wapas normal size kar dein
+document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && !document.webkitIsFullScreen) {
+        const wrapper = document.getElementById('moviePlayerWrapper') || document.getElementById('livePlayerWrapper');
+        if (wrapper) {
+            wrapper.style.position = 'relative';
+            wrapper.style.inset = 'auto';
+            wrapper.style.width = '100%';
+            wrapper.style.height = 'auto';
+            wrapper.style.zIndex = '1';
+        }
+        if (screen.orientation && screen.orientation.unlock) {
+            try { screen.orientation.unlock(); } catch(e){}
+        }
+    }
+});
 
         document.addEventListener('fullscreenchange', () => {
             if (document.fullscreenElement) {
