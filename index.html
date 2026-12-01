@@ -82,6 +82,19 @@
     </script>
 
     <style>
+        /* 🔄 APPCREATOR24 MOBILE PORTRAIT-TO-LANDSCAPE FIX */
+body.in-player-mode {
+    width: 100vh !important;
+    height: 100vw !important;
+    transform: rotate(90deg);
+    transform-origin: top left;
+    position: absolute;
+    top: 0;
+    left: 100vw;
+    overflow-x: hidden;
+    z-index: 999999;
+}
+        
         :root { 
             --primary: #e50914; 
             --primary-accent: #b20710;
@@ -1540,11 +1553,12 @@ header {
             flex-shrink: 0;
         }
 
-        .native-chrome-player-box video, .video-fixed-top video,
+        /* 📺 TRUE FIT NATIVE CHROME PLAYER STRETCH */
+.native-chrome-player-box video, .video-fixed-top video,
 .native-chrome-player-box iframe, .video-fixed-top iframe {
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover !important; /* 👈 True Fullscreen Stretch */
+    object-fit: contain !important; /* 👈 Video ka koi hissa katega nahi, bilkul saaf dikhegi */
     background: #000000 !important;
     position: absolute !important;
     inset: 0 !important;
