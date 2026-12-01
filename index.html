@@ -161,33 +161,60 @@
     background: #000;
 }
 
-/* 🎙️ EXACT BLUE & WHITE SOLID ROUNDED MIC BUTTON */
+/* 🎙️ 7-COLOR RAINBOW ROTATING MIC BUTTON (EXACT LIVE CHANNELS STYLE) */
 .voice-search-btn {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #4f67ff 0%, #3851ff 100%) !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+    background: #000000 !important;
+    border: none !important;
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(56, 81, 255, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.4);
     flex-shrink: 0;
-    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.2s;
     position: relative;
-    overflow: hidden;
+    overflow: hidden !important;
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
 }
+
+/* 🌈 Live Channels ki tarah conic-gradient ghoomne wala border */
+.voice-search-btn::before { 
+    content: "" !important; 
+    position: absolute !important; 
+    width: 160% !important; 
+    height: 160% !important;
+    background: conic-gradient(#ff0000, #ff7f00, #ffff00, #00ff00, #00b4d8, #4b0082, #ff007f, #ff0000) !important; 
+    animation: rotateRainbowBorder 2.2s linear infinite !important; 
+    will-change: transform;
+    transform: translateZ(0);
+    z-index: 1 !important;
+}
+
 .voice-search-btn:active {
     transform: scale(0.9);
 }
+
+/* Mic ka andar wala dark ya blue solid gol hissa taake icon saaf dikhe */
+.voice-search-btn::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 2px !important;
+    background: linear-gradient(135deg, #12141c 0%, #090a0f 100%) !important;
+    border-radius: 50% !important;
+    z-index: 2 !important;
+}
+
 .voice-search-btn svg {
-    width: 20px;
-    height: 20px;
-    display: block;
+    width: 18px !important;
+    height: 18px !important;
+    display: block !important;
     fill: #ffffff !important;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    position: relative !important;
+    z-index: 3 !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
 /* 🔴 Bolte Waqt Glowing Blue-Cyan Wave Ring */
@@ -4175,15 +4202,20 @@ header {
             <span id="playingTitle" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:80%; font-size:14px; font-weight:700;">Playing</span>
         </div>
         
-        <!-- Video Player Container with Quality Switcher -->
-    <div id="moviePlayerWrapper" class="native-chrome-player-box">
-        <div id="hlsQualityWrap" class="hls-quality-selector-wrap">
-            <button class="hls-quality-btn" onclick="window.toggleHlsQualityMenu(event)">
-                <i class="fa fa-cog" style="color:var(--primary);"></i> <span id="currentQualityLabel">Auto (HD)</span>
-            </button>
-            <div id="hlsQualityMenu" class="hls-quality-menu"></div>
-        </div>
+        <!-- Video Player Container with Landscape Fullscreen Button -->
+<div id="moviePlayerWrapper" class="native-chrome-player-box">
+    <!-- 🔄 Custom Rotate to Landscape Fullscreen Button -->
+    <button onclick="window.forceLandscapeFullscreen()" style="position: absolute; top: 12px; left: 12px; z-index: 99999; background: rgba(14, 18, 28, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.8);">
+        <i class="fa fa-expand" style="color: var(--primary);"></i> <span>Full Screen</span>
+    </button>
+
+    <div id="hlsQualityWrap" class="hls-quality-selector-wrap">
+        <button class="hls-quality-btn" onclick="window.toggleHlsQualityMenu(event)">
+            <i class="fa fa-cog" style="color:var(--primary);"></i> <span id="currentQualityLabel">Auto (HD)</span>
+        </button>
+        <div id="hlsQualityMenu" class="hls-quality-menu"></div>
     </div>
+</div>
         
         <!-- 1. Title, Views & Buttons -->
         <div id="movieDetailsArea" class="movie-details-box"></div>
@@ -4936,27 +4968,33 @@ window.renderHomeCategoryBar = (categoriesList) => {
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // 🔄 APPCREATOR24 FORCED LANDSCAPE ORIENTATION HELPER
-        window.toggleLandscapePlayer = async () => {
-            const container = document.getElementById('moviePlayerWrapper') || document.getElementById('livePlayerWrapper');
-            if (!container) return;
+        // 🔄 FORCE LANDSCAPE FULLSCREEN FOR APPCREATOR24 & ANDROID
+window.forceLandscapeFullscreen = async () => {
+    const wrapper = document.getElementById('moviePlayerWrapper') || document.getElementById('livePlayerWrapper');
+    if (!wrapper) return;
 
-            try {
-                if (!document.fullscreenElement) {
-                    if (container.requestFullscreen) {
-                        await container.requestFullscreen();
-                    } else if (container.webkitRequestFullscreen) {
-                        await container.webkitRequestFullscreen();
-                    }
-                    if (screen.orientation && screen.orientation.lock) {
-                        await screen.orientation.lock('landscape').catch(() => {});
-                    }
-                } else {
-                    if (document.exitFullscreen) await document.exitFullscreen();
-                    if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
-                }
-            } catch(e){}
-        };
+    try {
+        // 1. Force Screen Rotation to Landscape
+        if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock('landscape').catch(() => {});
+        } else if (screen.lockOrientation) {
+            screen.lockOrientation('landscape');
+        } else if (screen.webkitLockOrientation) {
+            screen.webkitLockOrientation('landscape');
+        }
+
+        // 2. Request Browser Fullscreen
+        if (wrapper.requestFullscreen) {
+            await wrapper.requestFullscreen();
+        } else if (wrapper.webkitRequestFullscreen) {
+            wrapper.webkitRequestFullscreen();
+        } else if (wrapper.msRequestFullscreen) {
+            wrapper.msRequestFullscreen();
+        }
+    } catch (err) {
+        console.log("Fullscreen / Rotation error: ", err);
+    }
+};
 
         document.addEventListener('fullscreenchange', () => {
             if (document.fullscreenElement) {
@@ -5144,20 +5182,30 @@ window.renderHomeCategoryBar = (categoriesList) => {
         };
 
         const applyFreshMovies = (data) => {
-            const freshMovies = window.safeConvertList(data);
-            if (freshMovies.length === 0) return;
+    const freshMovies = window.safeConvertList(data);
+    if (freshMovies.length === 0) return;
 
-            // Agar memory mein pehle se bilkul yahi movies lock hain toh screen bilkul blink na kare!
-            if (!hasDataChanged('mm_locked_movies', freshMovies)) return;
+    if (!hasDataChanged('mm_locked_movies', freshMovies)) return;
 
-            window.allMovies = freshMovies;
-            saveFastCache();
-            if (typeof window.renderHome === 'function') window.renderHome();
-            if (typeof window.renderFavoritesPage === 'function') window.renderFavoritesPage();
-            if (window.sliders && window.sliders.length > 0 && typeof initSlider === 'function') {
-                initSlider(true);
-            }
-        };
+    window.allMovies = freshMovies;
+    
+    // ⚡ DATA KO MOBILE MEMORY MEIN FORAN LOCK KAREIN
+    if (typeof window.saveFastCache === 'function') {
+        window.saveFastCache();
+    } else {
+        try {
+            localStorage.setItem('mm_locked_movies', JSON.stringify(window.allMovies));
+            if (window.allChannels && window.allChannels.length > 0) localStorage.setItem('mm_locked_channels', JSON.stringify(window.allChannels));
+            if (window.sliders && window.sliders.length > 0) localStorage.setItem('mm_locked_sliders', JSON.stringify(window.sliders));
+        } catch(e){}
+    }
+
+    if (typeof window.renderHome === 'function') window.renderHome();
+    if (typeof window.renderFavoritesPage === 'function') window.renderFavoritesPage();
+    if (window.sliders && window.sliders.length > 0 && typeof initSlider === 'function') {
+        initSlider(true);
+    }
+};
 
         // 🕵️ Background Silent Fetch + Live Sync (Kisi ko pata nahi chalega)
         fetch('https://movies-master-59452-default-rtdb.firebaseio.com/movies.json')
@@ -6110,6 +6158,26 @@ document.addEventListener('click', () => {
     document.querySelectorAll('.page, .full-page').forEach(p => p.style.display = 'none');
     document.getElementById(id).style.display = id === 'livePage' ? 'flex' : 'block';
 
+    // 🧹 AGAR USER SEARCH PAGE PAR NAHI HAI, TOH SEARCH BAR KO AUTOMATIC CLEAR KAR DO!
+    if (id !== 'searchPage') {
+        const sInput = document.getElementById('searchInput');
+        if (sInput) sInput.value = '';
+        const chanGrid = document.getElementById('searchChannelGrid');
+        const movGrid = document.getElementById('searchMovieGrid');
+        const chanTitle = document.getElementById('searchChannelsTitle');
+        const movTitle = document.getElementById('searchMoviesTitle');
+        const emptyMsg = document.getElementById('searchEmptyMsg');
+        
+        if (chanGrid) chanGrid.innerHTML = '';
+        if (movGrid) movGrid.innerHTML = '';
+        if (chanTitle) chanTitle.style.display = 'none';
+        if (movTitle) movTitle.style.display = 'none';
+        if (emptyMsg) {
+            emptyMsg.style.display = 'block';
+            emptyMsg.innerText = 'Search movies and live channels...';
+        }
+    }
+
     const hdr = document.querySelector('header'); 
     if (hdr) hdr.style.display = (id === 'homePage' || id === 'livePage') ? 'flex' : 'none';
 
@@ -6521,160 +6589,107 @@ window.openViewAll = (cat) => {
             
 
         window.loadUserProfile = () => {
-            window.updateProfileFavCounter();
-            // ⏱️ ASLI LIVE REVERSE COUNTDOWN CLOCK (HAR SECOND PEECHAY JAYEGA)
-            if (window.vipTimerInterval) clearInterval(window.vipTimerInterval);
+        window.updateProfileFavCounter();
+        if (window.vipTimerInterval) clearInterval(window.vipTimerInterval);
 
-            const updateLiveVipClock = () => {
-                const vipText = document.getElementById('profileVipStatusText');
-                const vipSub = document.getElementById('profileVipSubText');
-                if (!vipText) return;
+        const updateLiveVipClock = () => {
+            const vipText = document.getElementById('profileVipStatusText');
+            const vipSub = document.getElementById('profileVipSubText');
+            if (!vipText) return;
+            const vipBox = vipText.closest('.profile-stat-box');
 
-                const vipBox = vipText.closest('.profile-stat-box');
-
-                if (window.isUserVIPActive && window.isUserVIPActive()) {
-                    const expiry = parseInt(localStorage.getItem('mm_vip_expiry'));
-                    const remainingMs = expiry - Date.now();
-
-                    // Agar time khatam ho jaye
-                    if (remainingMs <= 0) {
-                        localStorage.removeItem('mm_vip_expiry');
-                        localStorage.removeItem('mm_vip_code');
-                        vipText.innerText = 'Free Plan';
-                        vipText.style.color = '#ffffff';
-                        if (vipSub) vipSub.innerText = 'Plan Expired • Tap to Upgrade';
-                        if (vipBox) vipBox.classList.remove('vip-active-card');
-                        clearInterval(window.vipTimerInterval);
-                        return;
-                    }
-
-                    // Days, Hours, Minutes, Seconds
-                    const totalSecs = Math.floor(remainingMs / 1000);
-                    const d = Math.floor(totalSecs / 86400);
-                    const h = Math.floor((totalSecs % 86400) / 3600);
-                    const m = Math.floor((totalSecs % 3600) / 60);
-                    const s = totalSecs % 60;
-
-                    const pad = (n) => String(n).padStart(2, '0');
-
-                    let timeLine = '';
-                    if (d > 0) {
-                        timeLine = `<b>${d}</b><small style="color:#94a3b8; font-size:9px;">D</small> : <b>${pad(h)}</b><small style="color:#94a3b8; font-size:9px;">H</small> : <b>${pad(m)}</b><small style="color:#94a3b8; font-size:9px;">M</small>`;
-                    } else {
-                        timeLine = `<b>${pad(h)}</b><small style="color:#94a3b8; font-size:9px;">H</small> : <b>${pad(m)}</b><small style="color:#94a3b8; font-size:9px;">M</small> : <b style="color:#ffffff;">${pad(s)}</b><small style="color:#94a3b8; font-size:9px;">S</small>`;
-                    }
-
-                    // 🌟 CARD 1: LIQUID SILVER TITANIUM HUD (CHANDI KI CHAMAK)
-                    vipText.innerHTML = `
-                        <div style="display:flex; flex-direction:column; gap:4px; width:100%;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
-                                <span style="font-size:12px; font-weight:900; color:#ffffff; letter-spacing:1px; text-transform:uppercase;">VIP PASS</span>
-                                <span style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.35); color:#ffffff; font-size:8px; font-weight:900; padding:2.5px 8px; border-radius:12px; letter-spacing:0.8px;">● ACTIVE PASS</span>
-                            </div>
-                            <div style="display:inline-flex; align-items:center; gap:6px; color:#ffffff; font-family:'Plus Jakarta Sans', monospace; font-size:13.5px; font-weight:800; letter-spacing:0.5px; margin-top:1px;">
-                                <svg viewBox="0 0 24 24" style="width:13px; height:13px; stroke:#ffffff; fill:none; stroke-width:2.2; flex-shrink:0;"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4M12 2v3"/></svg>
-                                <span>${timeLine}</span>
-                            </div>
-                        </div>
-                    `;
-
-                    if (vipSub) {
-                        vipSub.innerHTML = `<span style="font-size:9.5px; font-weight:700; color:#94a3b8; letter-spacing:0.2px;">All VIP Movies, Anime & Live TV Unlocked</span>`;
-                    }
-
-                    // 💎 Card aur Left Icon ko Platinum Titanium Silver Look do
-                    if (vipBox) {
-                        vipBox.classList.add('vip-active-card');
-                        const iconWrap = vipBox.querySelector('.profile-stat-icon-wrap');
-                        if (iconWrap) {
-                            iconWrap.style.background = 'linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%)';
-                            iconWrap.style.border = '1px solid rgba(255, 255, 255, 0.5)';
-                            iconWrap.style.boxShadow = '0 4px 15px rgba(255, 255, 255, 0.25)';
-                            iconWrap.innerHTML = `<svg viewBox="0 0 24 24" style="width:20px; height:20px; fill:#000000; filter:drop-shadow(0 1px 2px rgba(255,255,255,0.4));"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg>`;
-                        }
-                    }
-
-                } else {
-                    // Agar VIP na ho toh Free Plan dikhaye
+            if (window.isUserVIPActive && window.isUserVIPActive()) {
+                const expiry = parseInt(localStorage.getItem('mm_vip_expiry'));
+                const remainingMs = expiry - Date.now();
+                if (remainingMs <= 0) {
+                    localStorage.removeItem('mm_vip_expiry');
+                    localStorage.removeItem('mm_vip_code');
                     vipText.innerText = 'Free Plan';
-                    vipText.style.color = '#ffffff';
-                    if (vipSub) {
-                        vipSub.innerText = 'Tap Content to Upgrade';
-                        vipSub.style.color = '#8b8f9e';
-                        vipSub.style.fontSize = '10px';
-                    }
-                    if (vipBox) {
-                        vipBox.classList.remove('vip-active-card');
-                        const iconWrap = vipBox.querySelector('.profile-stat-icon-wrap');
-                        if (iconWrap) {
-                            iconWrap.style.background = 'linear-gradient(135deg, #10ac84, #2ed573)';
-                            iconWrap.style.border = 'none';
-                            iconWrap.style.boxShadow = '0 4px 14px rgba(46, 213, 115, 0.45)';
-                            iconWrap.innerHTML = `<svg viewBox="0 0 24 24" style="width:20px; height:20px; fill:#ffffff;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
-                        }
-                    }
+                    if (vipSub) vipSub.innerText = 'Plan Expired • Tap to Upgrade';
+                    if (vipBox) vipBox.classList.remove('vip-active-card');
                     clearInterval(window.vipTimerInterval);
+                    return;
                 }
-            };
-
-            updateLiveVipClock();
-            window.vipTimerInterval = setInterval(updateLiveVipClock, 1000);
-            
-            const profile = JSON.parse(localStorage.getItem('mm_user_profile'));
-            if (!profile) return;
-
-            // 1. Name Updates
-            const nameInput = document.getElementById('profileNameInput');
-            const nameDisplay = document.getElementById('profileNameDisplay');
-            const navLabel = document.querySelector('#navProfileBtn span');
-
-            if (profile.name) {
-                if (nameInput) nameInput.value = profile.name;
-                if (nameDisplay) nameDisplay.innerText = profile.name;
-                // 🏷️ Navigation Bar Par User Ka Asli Naam!
-                if (navLabel) {
-                    navLabel.className = 'nav-profile-name';
-                    navLabel.innerText = profile.name;
-                }
-            }
-
-            // 2. Photo Updates
-            const img = document.getElementById('profileAvatarImg');
-            const icon = document.getElementById('profileAvatarIcon');
-            const removeBtn = document.getElementById('profileRemoveBtn');
-            if (profile.photo && img && icon) {
-                img.src = profile.photo;
-                img.style.display = 'block';
-                icon.style.display = 'none';
-                if (removeBtn) removeBtn.style.display = 'flex';
+                const totalSecs = Math.floor(remainingMs / 1000);
+                const d = Math.floor(totalSecs / 86400);
+                const h = Math.floor((totalSecs % 86400) / 3600);
+                const m = Math.floor((totalSecs % 3600) / 60);
+                const s = totalSecs % 60;
+                const pad = (n) => String(n).padStart(2, '0');
+                let timeLine = d > 0 ? `<b>${d}</b>D : <b>${pad(h)}</b>H : <b>${pad(m)}</b>M` : `<b>${pad(h)}</b>H : <b>${pad(m)}</b>M : <b>${pad(s)}</b>S`;
+                
+                vipText.innerHTML = `
+                    <div style="display:flex; flex-direction:column; gap:4px; width:100%;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                            <span style="font-size:12px; font-weight:900; color:#ffffff; letter-spacing:1px; text-transform:uppercase;">VIP PASS</span>
+                            <span style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.35); color:#ffffff; font-size:8px; font-weight:900; padding:2.5px 8px; border-radius:12px;">● ACTIVE PASS</span>
+                        </div>
+                        <div style="font-family:'Plus Jakarta Sans', monospace; font-size:13.5px; font-weight:800; color:#ffffff;">${timeLine}</div>
+                    </div>`;
+                if (vipSub) vipSub.innerHTML = `<span style="font-size:9.5px; font-weight:700; color:#94a3b8;">All VIP Movies, Anime & Live TV Unlocked</span>`;
+                if (vipBox) vipBox.classList.add('vip-active-card');
             } else {
-                if (removeBtn) removeBtn.style.display = 'none';
+                vipText.innerText = 'Free Plan';
+                if (vipSub) vipSub.innerText = 'Tap Content to Upgrade';
+                if (vipBox) vipBox.classList.remove('vip-active-card');
+                clearInterval(window.vipTimerInterval);
             }
+        };
 
-            // 3. Navigation Bar Avatar Photo (Live DP Update)
-            const navAvatarBox = document.getElementById('navAvatarBox');
-            if (navAvatarBox) {
-                if (profile.photo) {
-                    navAvatarBox.innerHTML = `<img src="${profile.photo}" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;">`;
-                    navAvatarBox.style.border = '1px solid rgba(255,255,255,0.3)';
-                } else {
-                    navAvatarBox.innerHTML = `<svg viewBox="0 0 24 24" class="nav-svg"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="3.2"/><path d="M6.2 18.5c1.4-2.3 3.4-3.5 5.8-3.5s4.4 1.2 5.8 3.5"/></svg>`;
-                    navAvatarBox.style.border = 'none';
-                }
+        updateLiveVipClock();
+        window.vipTimerInterval = setInterval(updateLiveVipClock, 1000);
+        
+        const profile = JSON.parse(localStorage.getItem('mm_user_profile'));
+        const nameInput = document.getElementById('profileNameInput');
+        const nameDisplay = document.getElementById('profileNameDisplay');
+        const navLabel = document.querySelector('#navProfileBtn span');
+
+        if (profile && profile.name) {
+            if (nameInput) nameInput.value = profile.name;
+            if (nameDisplay) nameDisplay.innerText = profile.name;
+            if (navLabel) {
+                navLabel.className = 'nav-profile-name';
+                navLabel.innerText = profile.name;
             }
+        }
 
-            // 👑 4. Top Header Avatar Photo (Sirf tab dikhega jab user profile se photo lagaye!)
-const headerAvatar = document.getElementById('headerAvatarBtn');
-const headerImg = document.getElementById('headerAvatarImg');
-if (headerAvatar && headerImg) {
-    if (profile && profile.photo) {
-        headerImg.src = profile.photo;
-        headerAvatar.style.display = 'flex'; // 👈 Yeh avatar ko show karega
-    } else {
-        headerAvatar.style.display = 'none'; // 👈 Agar photo nahi hai toh chup rahega
-    }
-}
- }; 
+        const img = document.getElementById('profileAvatarImg');
+        const icon = document.getElementById('profileAvatarIcon');
+        const removeBtn = document.getElementById('profileRemoveBtn');
+        if (profile && profile.photo) {
+            if (img) { img.src = profile.photo; img.style.display = 'block'; }
+            if (icon) { icon.style.display = 'none'; }
+            if (removeBtn) { removeBtn.style.display = 'flex'; }
+        } else {
+            if (img) { img.src = ''; img.style.display = 'none'; }
+            if (icon) { icon.style.display = 'block'; }
+            if (removeBtn) { removeBtn.style.display = 'none'; }
+        }
+
+        // 🔄 1. Navigation Bar ke Neeche Wala Avatar Box (Live Sync)
+        const navAvatarBox = document.getElementById('navAvatarBox');
+        if (navAvatarBox) {
+            if (profile && profile.photo) {
+                navAvatarBox.innerHTML = `<img src="${profile.photo}" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;">`;
+                navAvatarBox.style.border = '1px solid rgba(255,255,255,0.3)';
+            } else {
+                navAvatarBox.innerHTML = `<svg viewBox="0 0 24 24" class="nav-svg"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg>`;
+                navAvatarBox.style.border = 'none';
+            }
+        }
+
+        // 👑 2. Top Header Avatar Box (Sirf tab dikhega jab photo set hogi, warna mukammal chup jayega)
+        const headerAvatar = document.getElementById('headerAvatarBtn');
+        const headerImg = document.getElementById('headerAvatarImg');
+        if (headerAvatar && headerImg) {
+            if (profile && profile.photo) {
+                headerImg.src = profile.photo;
+                headerAvatar.style.display = 'flex'; // 👈 Photo hai toh dikhega
+            } else {
+                headerAvatar.style.display = 'none'; // 👈 Photo nahi hai toh gayab rahega
+            }
+        }
+    };
  
      // 🔒 2026 MILITARY-GRADE OBFUSCATED VIP UNLOCK ENGINE (ANTI-HACK)
         (function(){
