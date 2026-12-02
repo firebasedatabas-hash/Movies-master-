@@ -3748,7 +3748,7 @@ header {
                             <span>VIP</span>
                         </span>
                     </div>
-                <div style="color:var(--primary); font-size:10px; font-weight:700; margin-top:2px;"><i class="fa fa-circle" style="font-size:8px;"></i> LIVE BROADCAST</div>
+                <div style="color:var(--primary); font-size:10px; font-weight:700; margin-top:2px;"><i class="fa fa-circle" style="font-size:8px;"></i> LIVE</div>
             </div>
  <!-- ❤️ MOVIE PLAYER JAISA CAPSULE FAVORITE BUTTON -->
             <button id="livePlayerFavBtn" class="action-btn" style="flex:unset; width:auto; padding:7px 14px; border-radius:22px;">
@@ -3783,7 +3783,7 @@ header {
                             <path d="M18.5 5.5a9.2 9.2 0 0 1 0 13" stroke-linecap="round"/>
                         </svg>
                     </div>
-                    <span>All Broadcasts</span>
+                    <span>All Channels</span>
                 </div>
                 <!-- 2. Sports -->
                 <div class="live-cat-pill" onclick="window.filterLiveCategory('sports', this)">
@@ -4699,20 +4699,38 @@ window.renderHomeCategoryBar = (categoriesList) => {
             }
         };
         
-        // 🚀 0.001s GUARANTEED INSTANT MEMORY RENDER (YOUTUBE / TAMASHA ARCHITECTURE)
-        window.executeInstantRender = () => {
-            if (!window.allMovies || window.allMovies.length === 0) {
-                try {
-                    const localM = JSON.parse(localStorage.getItem('mm_cached_movies_list')) || (JSON.parse(localStorage.getItem('mm_fast_cache'))?.movies);
-                    if (localM && localM.length > 0) {
-                        window.allMovies = localM;
-                    }
-                } catch(e){}
-            }
-            if (window.renderHome) {
-                window.renderHome();
-            }
-        };
+        // 🚀 0.001s GUARANTEED INSTANT MEMORY RENDER WITH SHIMMER SKELETON
+window.executeInstantRender = () => {
+    try {
+        const cachedMovies = JSON.parse(localStorage.getItem('mm_cached_movies_list')) || localStorage.getItem('mm_locked_movies');
+        if (cachedMovies && cachedMovies.length > 0) {
+            window.allMovies = window.safeConvertList(cachedMovies);
+        }
+    } catch(e){}
+
+    if (window.allMovies && window.allMovies.length > 0) {
+        if (typeof window.renderHome === 'function') {
+            window.renderHome();
+        }
+    } else {
+        // 🌟 Jab tak data load ho raha hai, Shimmer Skeleton Cards dikhayein
+        const sec = document.getElementById('homeSections');
+        if (sec && sec.innerHTML.trim() === '') {
+            let shimmerHtml = `
+                <div class="section-header">
+                    <div class="skeleton-shimmer" style="width: 140px; height: 18px; border-radius: 6px;"></div>
+                    <div class="skeleton-shimmer" style="width: 70px; height: 22px; border-radius: 14px;"></div>
+                </div>
+                <div class="movie-scroll" style="display:flex; gap:12px;">
+                    <div class="skeleton-shimmer" style="min-width:120px; width:120px; height:165px; border-radius:6px; flex-shrink:0;"></div>
+                    <div class="skeleton-shimmer" style="min-width:120px; width:120px; height:165px; border-radius:6px; flex-shrink:0;"></div>
+                    <div class="skeleton-shimmer" style="min-width:120px; width:120px; height:165px; border-radius:6px; flex-shrink:0;"></div>
+                    <div class="skeleton-shimmer" style="min-width:120px; width:120px; height:165px; border-radius:6px; flex-shrink:0;"></div>
+                </div>`;
+            sec.innerHTML = shimmerHtml;
+        }
+    }
+};
 
         // Foran chalao bina 1 millisecond intezar kiye
         window.executeInstantRender();
