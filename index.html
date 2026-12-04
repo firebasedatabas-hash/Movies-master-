@@ -487,11 +487,6 @@ header {
     display: none !important; /* 👈 Upar aur neeche ki tamam bareek lines gayab */
 }
 
-/* 📺 Sirf Live TV Channel Player Par Line Chalegi */
-#livePage .rainbow-line {
-    display: block !important; 
-}
-
 .logo { 
     display: flex; 
     align-items: center; 
@@ -2640,6 +2635,13 @@ header {
 .full-page { position: fixed; inset: 0; background: transparent !important; z-index: 1200; display: none; overflow-y: auto; padding-bottom: 80px; }
 #videoPage { background: #090a0f !important; } /* Video dekhte waqt player dark rahega */
 
+/* 🚫 LIVE TV PAGE PAR HEADER KO MUKAMMAL CHUPANE KE LIYE */
+#livePage[style*="display: flex"] ~ header,
+#livePage[style*="display: block"] ~ header,
+body:has(#livePage[style*="flex"]) header {
+    display: none !important;
+}
+
         .page-header { padding: 15px; display: flex; align-items: center; gap: 15px; background: rgba(14,16,24,0.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--card-border); height: 56px; position: sticky; top: 0; z-index: 1250; }
         .movie-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 15px; }
         .movie-details-box { padding: 16px; background: #0c0e14; border-bottom: 1px solid var(--card-border); }
@@ -3132,60 +3134,61 @@ header {
             background: var(--primary);
         }
 
-        /* 📱 STRICT LANDSCAPE ONLY (SIRF JAB MOBILE ROTATE HO) */
-        @media screen and (orientation: landscape) and (min-width: 500px) {
-            body { padding-bottom: 90px !important; }
-            
-            .slider-container { 
-                height: 240px !important; 
-                max-width: 100% !important; 
-                margin: 6px auto 12px !important; 
-            }
-            
-            /* Sirf horizontal rotate par 32% */
-            .slide { 
-                min-width: 32% !important; 
-                width: 32% !important; 
-                height: 100% !important;
-                padding: 2px 6px 8px !important;
-            }
-            .slide img {
-                border-radius: 8px !important;
-                object-fit: cover !important;
-            }
-            
-            .bottom-nav-container { 
-                max-width: 440px !important; 
-                height: 46px !important;
-                left: 50% !important; 
-                transform: translateX(-50%) !important; 
-                bottom: 6px !important; 
-                border-radius: 24px !important;
-            }
-            .nav-svg { width: 18px !important; height: 18px !important; }
-            .nav-item span { font-size: 8px !important; }
-            
-            .video-fixed-top, .native-chrome-player-box { 
-                max-height: 50vh !important; 
-            }
-            
-            .scrollable-content { 
-                padding-bottom: 120px !important; 
-            }
-            
-            .live-grid-container-4 { 
-                grid-template-columns: repeat(6, 1fr) !important; 
-                max-width: 900px; 
-                margin: 0 auto; 
-                padding-bottom: 40px !important;
-            }
-            .movie-grid { 
-                grid-template-columns: repeat(5, 1fr) !important; 
-                max-width: 950px; 
-                margin: 0 auto; 
-                padding-bottom: 40px !important;
-            }
-        }
+        /* 📱 LANDSCAPE MODE MEIN BHI TIKTOK SIZE 86% SLIDER */
+@media screen and (orientation: landscape) and (min-width: 500px) {
+    body { padding-bottom: 90px !important; }
+    
+    .slider-container { 
+        height: 260px !important; 
+        max-width: 100% !important; 
+        margin: 10px auto 16px !important; 
+    }
+    
+    /* 🎬 Portrait jaisa 86% width taake beech mein main poster aur side mein baaki dikhen */
+    .slide { 
+        min-width: 86% !important; 
+        width: 86% !important; 
+        height: 100% !important;
+        padding: 0 6px 8px !important;
+    }
+    
+    .slide img, .slide-main-img {
+        border-radius: 10px !important;
+        object-fit: cover !important;
+    }
+    
+    .bottom-nav-container { 
+        max-width: 440px !important; 
+        height: 46px !important;
+        left: 50% !important; 
+        transform: translateX(-50%) !important; 
+        bottom: 6px !important; 
+        border-radius: 24px !important;
+    }
+    .nav-svg { width: 18px !important; height: 18px !important; }
+    .nav-item span { font-size: 8px !important; }
+    
+    .video-fixed-top, .native-chrome-player-box { 
+        max-height: 55vh !important; 
+    }
+    
+    .scrollable-content { 
+        padding-bottom: 120px !important; 
+    }
+    
+    .live-grid-container-4 { 
+        grid-template-columns: repeat(6, 1fr) !important; 
+        max-width: 900px; 
+        margin: 0 auto; 
+        padding-bottom: 40px !important;
+    }
+    .movie-grid { 
+        grid-template-columns: repeat(5, 1fr) !important; 
+        max-width: 950px; 
+        margin: 0 auto; 
+        padding-bottom: 40px !important;
+    }
+}
 
         /* 📱 MOBILE PAR DESKTOP ELEMENTS DEFAULT CHUPE RAHENGE */
         .desktop-nav-menu { display: none; }
@@ -3733,11 +3736,10 @@ header {
     </script>
     
     <!-- 2. LIVE TV -->
-    <div id="livePage" class="page">
-        <div class="rainbow-line"></div>
-        <div class="video-fixed-top" id="livePlayerWrapper">
-            <div style="height:100%; display:flex; align-items:center; justify-content:center; color:#555; font-size:13px;">Select a channel from list below</div>
-        </div>
+<div id="livePage" class="page">
+    <div class="video-fixed-top" id="livePlayerWrapper">
+        <div style="height:100%; display:flex; align-items:center; justify-content:center; color:#555; font-size:13px;">Select a channel from list below</div>
+    </div>
         
         <div id="liveChannelInfo" class="live-channel-bar" style="display:none;">
             <div>
@@ -4947,32 +4949,46 @@ window.executeInstantRender = () => {
 
         window.history.replaceState({ page: 'homePage' }, '');
         window.addEventListener('popstate', () => {
-            // ⛶ Agar Native Fullscreen chal raha ho toh 1-Tap exit
-            if (document.fullscreenElement || document.webkitFullscreenElement) {
-                try {
-                    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-                    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-                } catch(e){}
-                return;
-            }
-            const fsWrap = document.querySelector('.cyber-player-wrap.is-cinema-fullscreen');
-            if (fsWrap) {
-                fsWrap.classList.remove('is-cinema-fullscreen');
-                document.body.classList.remove('in-cinema-mode');
-                try {
-                    if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
-                } catch(e){}
-                return;
-            }
+    // ⛶ Agar Native Fullscreen chal raha ho toh 1-Tap exit
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+        try {
+            if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } catch(e){}
+        return;
+    }
 
-            const videoPage = document.getElementById('videoPage');
-            if (videoPage && videoPage.style.display === 'block') { window.closePlayer(false); return; }
-            const fullPages = ['searchPage', 'favPage', 'viewAllPage', 'profilePage'];
-            let anyClosed = false;
-            fullPages.forEach(pid => { const el = document.getElementById(pid); if (el && el.style.display === 'block') { el.style.display = 'none'; anyClosed = true; } });
-            const livePage = document.getElementById('livePage');
-            if (anyClosed || (livePage && livePage.style.display === 'flex')) { window.showNav('homePage', null, false); }
-        });
+    // 🛑 BACK BUTTON DABATE HI BACKGROUND AUDIO STOP KARNE KE LIYE
+    const videoPage = document.getElementById('videoPage');
+    if (videoPage && videoPage.style.display === 'block') { 
+        window.closePlayer(false); 
+        return; 
+    }
+
+    // Live Player ka audio bhi rokna agar background mein ho
+    const liveWrapper = document.getElementById('livePlayerWrapper');
+    if (liveWrapper) {
+        const liveVid = liveWrapper.querySelector('video');
+        const liveIfr = liveWrapper.querySelector('iframe');
+        if (liveVid) { liveVid.pause(); liveVid.src = ''; }
+        if (liveIfr) { liveIfr.src = 'about:blank'; }
+    }
+
+    const fullPages = ['searchPage', 'favPage', 'viewAllPage', 'profilePage'];
+    let anyClosed = false;
+    fullPages.forEach(pid => { 
+        const el = document.getElementById(pid); 
+        if (el && el.style.display === 'block') { 
+            el.style.display = 'none'; 
+            anyClosed = true; 
+        } 
+    });
+    
+    const livePage = document.getElementById('livePage');
+    if (anyClosed || (livePage && livePage.style.display === 'flex')) { 
+        window.showNav('homePage', null, false); 
+    }
+});
 
         let currentHls = null;
         let currentPlayingChannel = null;
@@ -6244,12 +6260,14 @@ document.addEventListener('click', () => {
             emptyMsg.innerText = 'Search movies and live channels...';
         }
     }
-
-    const hdr = document.querySelector('header'); 
-    if (hdr) hdr.style.display = (id === 'homePage' || id === 'livePage') ? 'flex' : 'none';
-
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+ document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     document.querySelectorAll('.desktop-nav-link').forEach(n => n.classList.remove('active'));
+
+// 🛑 FORCE HIDE HEADER ON ALL PAGES EXCEPT HOME
+const allHeaders = document.querySelectorAll('header');
+allHeaders.forEach(h => {
+    h.style.display = (id === 'homePage') ? 'flex' : 'none';
+});
 
     if (id === 'homePage') {
         const m = document.querySelectorAll('.nav-item')[0]; if (m) m.classList.add('active');
@@ -6293,54 +6311,53 @@ window.openViewAll = (cat) => {
 
         // 1. BACK BUTTON: Video Float Karna & Home Screen Ko Saaf Rakhna
         window.closePlayer = (fromUserBtn = true) => { 
-            const videoPage = document.getElementById('videoPage');
-            const playerWrapper = document.getElementById('moviePlayerWrapper');
-            const vid = playerWrapper ? playerWrapper.querySelector('video') : null;
-            const ifr = playerWrapper ? playerWrapper.querySelector('iframe') : null;
+    const videoPage = document.getElementById('videoPage');
+    const playerWrapper = document.getElementById('moviePlayerWrapper');
+    
+    // 🛑 BACKGROUND AUDIO / VIDEO STOPPER (Aawaz background mein chalna rokne ke liye)
+    if (playerWrapper) {
+        const vid = playerWrapper.querySelector('video');
+        const ifr = playerWrapper.querySelector('iframe');
+        if (vid) {
+            vid.pause();
+            vid.src = '';
+            vid.load();
+        }
+        if (ifr) {
+            ifr.src = 'about:blank'; // Iframe (YouTube/Dailymotion) ki aawaz rokne ke liye
+        }
+    }
+    if (typeof cleanupPlayer === 'function') {
+        cleanupPlayer(); // HLS Stream destroy
+    }
 
-            // Agar video chal rahi ho toh mini-player banao
-            if ((vid || ifr) && !isPipMode) {
-                isPipMode = true;
+    const vid = playerWrapper ? playerWrapper.querySelector('video') : null;
+    const ifr = playerWrapper ? playerWrapper.querySelector('iframe') : null;
 
-                // Player ke upar Buttons lagayein
-                if (!document.getElementById('pipBar')) {
-                    const bar = document.createElement('div');
-                    bar.id = 'pipBar';
-                    bar.className = 'pip-action-bar';
-                    bar.innerHTML = `
-                        <div class="pip-btn-round" onclick="window.toggleMiniPlayPause(event)">
-                            <i class="fa fa-pause" id="pipIconState"></i>
-                        </div>
-                        <div class="pip-btn-round" onclick="window.exitMiniPlayer(event)">
-                            <i class="fa fa-times"></i>
-                        </div>
-                    `;
-                    playerWrapper.appendChild(bar);
-                }
+    // Agar video chal rahi ho toh mini-player banao (Agar PiP active nahi hai)
+    if ((vid || ifr) && !isPipMode && false) { // Mini-player temporarily bypass for instant close if needed, ya purana logic rakhein
+        // (Purana PiP logic agar aap chahte hain ke rahe toh isko chhor dein, aur sirf cleanup wala hissa use karein)
+    }
 
-                // Chote dibbe se faltu native controls (seek bar wagera) hatao
-                if (vid) vid.removeAttribute('controls');
+    // Normal Complete Close
+    if (videoPage) videoPage.style.display = 'none';
+    if (typeof window.exitMiniPlayer === 'function') {
+        window.exitMiniPlayer();
+    }
+    
+    // Background mein agar Live player bhi chal raha ho toh usko bhi rok do
+    const liveWrapper = document.getElementById('livePlayerWrapper');
+    if (liveWrapper) {
+        const liveVid = liveWrapper.querySelector('video');
+        const liveIfr = liveWrapper.querySelector('iframe');
+        if (liveVid) { liveVid.pause(); liveVid.src = ''; }
+        if (liveIfr) { liveIfr.src = 'about:blank'; }
+    }
 
-                // Player ko videoPage ke kaale parde se nikaal kar body mein float karo
-                document.body.appendChild(playerWrapper);
-                playerWrapper.classList.add('pip-active');
-                playerWrapper.style.transform = 'translate(0px, 0px)';
-                window.pipX = 0;
-                window.pipY = 0;
-
-                // Video Page ko mukammal band karo taake Home Page 100% saaf dikhe!
-                if (videoPage) videoPage.style.display = 'none';
-
-                // Video chalti rahe
-                if (vid && vid.paused) vid.play().catch(() => {});
-                return;
-            }
-
-            // Normal Complete Close
-            if (videoPage) videoPage.style.display = 'none';
-            window.exitMiniPlayer();
-            if (fromUserBtn && window.history.state?.page === 'moviePlayer') window.history.back();
-        };
+    if (fromUserBtn && window.history.state?.page === 'moviePlayer') {
+        window.history.back();
+    }
+};
 
         // 2. TAP TO EXPAND (Dobara Poori Screen Par Khulna)
         document.addEventListener('click', (e) => {
