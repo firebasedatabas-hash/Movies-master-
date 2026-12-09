@@ -371,6 +371,25 @@ body.in-player-mode {
         #whatsappFloatingBtn { display: none; }
         #maintOverlay { display: none; position: fixed; inset: 0; background: #090a0f; z-index: 999999; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 25px; }
 
+/* 🎬 2026 PROFESSIONAL IN / OUT TEXT SLIDE & FADE ANIMATION */
+@keyframes textInAnim {
+    0% { opacity: 0; transform: translateY(12px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes textOutAnim {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-12px) scale(0.95); }
+}
+
+.text-anim-in {
+    animation: textInAnim 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.text-anim-out {
+    animation: textOutAnim 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
         /* 🌟 CLEAN MOBILE & DESKTOP HEADER */
 header { 
     padding: 0 16px !important; 
@@ -1328,15 +1347,27 @@ header {
     filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6)) !important;
 }
 
-/* 🍏 2026 APPLE & NETFLIX LUXURY LIVE TV CATEGORY PILLS */
+/* 🍏 2026 APPLE & NETFLIX LUXURY LIVE TV CATEGORY PILLS CONTAINER */
+.live-cat-wrapper {
+    background: rgba(18, 20, 28, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 8px 10px;
+    margin: 10px 14px 6px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
 .live-cat-scroll {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding: 10px 14px 6px;
+    padding: 2px 4px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 }
+
 .live-cat-scroll::-webkit-scrollbar { display: none; }
 
 .live-cat-scroll::-webkit-scrollbar { display: none; }
@@ -2635,14 +2666,20 @@ header {
 .full-page { position: fixed; inset: 0; background: transparent !important; z-index: 1200; display: none; overflow-y: auto; padding-bottom: 80px; }
 #videoPage { background: #090a0f !important; } /* Video dekhte waqt player dark rahega */
 
-/* 🚫 LIVE TV PAGE PAR HEADER KO MUKAMMAL CHUPANE KE LIYE */
+.page-header { padding: 15px; display: flex; align-items: center; gap: 15px; background: rgba(14,16,24,0.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--card-border); height: 56px; position: sticky; top: 0; z-index: 1250; }
+
+/* 🚫 LIVE TV & MOVIE PLAYER PAR HEADER KO MUKAMMAL CHUPANE KE LIYE */
 #livePage[style*="display: flex"] ~ header,
 #livePage[style*="display: block"] ~ header,
 body:has(#livePage[style*="flex"]) header {
     display: none !important;
 }
 
-        .page-header { padding: 15px; display: flex; align-items: center; gap: 15px; background: rgba(14,16,24,0.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--card-border); height: 56px; position: sticky; top: 0; z-index: 1250; }
+/* 🎬 Movie Player Page ka apna andar wala header hide karne ke liye */
+#videoPage .page-header {
+    display: none !important;
+}
+
         .movie-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 15px; }
         .movie-details-box { padding: 16px; background: #0c0e14; border-bottom: 1px solid var(--card-border); }
         
@@ -2743,100 +2780,82 @@ body:has(#livePage[style*="flex"]) header {
     box-shadow: 0 0 10px var(--primary);
 }
 
-/* 📜 Tamasha Episode List Item */
-.tamasha-ep-list {
+/* 📜 CLEAN TAMASHA VERTICAL MOVIE LIST STYLE (NO BORDER LINES) */
+.related-vertical-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 14px 16px 25px;
-}
-.tamasha-ep-card {
-    display: flex;
-    align-items: center;
     gap: 12px;
-    background: rgba(18, 20, 28, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 12px;
-    padding: 8px 10px;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    padding: 6px 16px 35px;
 }
-.tamasha-ep-card:active {
+
+.related-v-card {
+    display: flex;
+    align-items: flex-start; /* 👈 Yeh poore card ke text ko poster ke hisab se bilkul upar le aayega */
+    gap: 14px;
+    background: rgba(14, 16, 24, 0.65);
+    border: none !important;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.related-v-card:active {
     transform: scale(0.97);
     background: rgba(255, 255, 255, 0.08);
 }
-.tamasha-ep-card.active {
-    border-color: var(--primary);
-    background: rgba(229, 9, 20, 0.12);
-}
-.tamasha-ep-thumb-wrap {
-    width: 86px;
-    height: 52px;
-    border-radius: 8px;
-    position: relative;
+
+.related-v-thumb {
+    width: 100px;
+    height: 142px; /* 👈 Poster ka size ab aur bada aur shandar ho gaya hai */
+    border-radius: 6px; /* 👈 Poster ke corners bhi subtle aur professional */
     overflow: hidden;
+    position: relative;
     flex-shrink: 0;
     background: #000;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255, 255, 255, 0.22);
 }
-.tamasha-ep-thumb-wrap img {
+
+.related-v-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
-.tamasha-ep-badge {
-    position: absolute;
-    bottom: 3px;
-    left: 3px;
-    background: rgba(0, 0, 0, 0.85);
-    color: #ffffff;
-    font-size: 7.5px;
-    font-weight: 900;
-    padding: 1px 4px;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    text-transform: uppercase;
-}
-.tamasha-ep-info {
+
+.related-v-info {
     flex: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* 👈 Text ko upar ki taraf le aayega */
+    gap: 4px;
+    padding-top: 2px; /* 👈 Thodi si halki padding upar se */
 }
-.tamasha-ep-title {
-    font-size: 12px;
+
+.related-v-title {
+    font-size: 13.5px;
     font-weight: 800;
     color: #ffffff;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin: 0 0 4px;
-}
-.tamasha-ep-card.active .tamasha-ep-title {
-    color: var(--primary);
-}
-.tamasha-ep-sub {
-    font-size: 10px;
-    color: #8b8f9e;
-    font-weight: 600;
     margin: 0;
 }
-.tamasha-play-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-.tamasha-ep-card.active .tamasha-play-icon {
-    background: var(--primary);
-    box-shadow: 0 0 10px var(--primary);
-}
-.tamasha-play-icon svg {
-    width: 12px;
-    height: 12px;
-    fill: #ffffff;
-    margin-left: 2px;
+
+.related-v-desc-box {
+    background: transparent !important; /* 👈 Description ke gird se bhi box khatam */
+    border: none !important;
+    padding: 0;
+    font-size: 11px;
+    color: #8b8f9e;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
 }
              
         /* 💖 2026 ULTRA-LUXURY FAVORITES VAULT STYLES */
@@ -3617,8 +3636,8 @@ body:has(#livePage[style*="flex"]) header {
             <polygon points="210,170 340,256 210,342" fill="url(#logoGrad)" stroke="url(#logoGrad)" stroke-linejoin="round"/>
         </svg>
 
-        <!-- 🌟 MOVIE MASTER TEXT -->
-<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; font-size: 15px; letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap;">
+        <!-- 🎬 2026 IN/OUT ANIMATED HEADER TEXT -->
+        <span id="animatedHeaderTitle" class="text-anim-in" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; font-size: 14.5px; letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap; display: inline-block;">
             <span style="color: #ffffff;">MOVIE </span>
             <span style="background: linear-gradient(135deg, #ff1a40, #e50914); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">MASTER</span>
         </span>
@@ -3743,14 +3762,15 @@ body:has(#livePage[style*="flex"]) header {
         
         <div id="liveChannelInfo" class="live-channel-bar" style="display:none;">
             <div>
-                <div style="display:flex; align-items:center; gap:8px;">
-                        <span id="playingChannelTitle" style="font-weight:700; font-size:14px; color:#fff;">Live Channel</span>
-                        <span id="liveChannelVipBadge" class="live-vip-badge-black" style="display:none;">
-                            <svg viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg>
-                            <span>VIP</span>
-                        </span>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <img id="playingChannelLogo" src="" alt="" style="width:36px; height:36px; border-radius:50%; object-fit:cover; display:none; border:1.5px solid rgba(255,255,255,0.3); box-shadow:0 0 10px rgba(0,0,0,0.5);">
+                    <div style="display:flex; flex-direction:column; gap:2px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span id="playingChannelTitle" style="font-weight:800; font-size:15px; color:#fff;">Live Channel</span>
+                            <span style="background:linear-gradient(135deg, #e50914, #b20710); color:#fff; font-size:8.5px; font-weight:900; padding:2px 7px; border-radius:6px; display:inline-flex; align-items:center; gap:4px; box-shadow:0 2px 8px rgba(229,9,20,0.6); border:1px solid rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:0.6px;"><span class="live-pulse-dot" style="width:5px; height:5px; background:#00ff66; border-radius:50%; box-shadow:0 0 6px #00ff66;"></span>LIVE</span>
+                        </div>
                     </div>
-                <div style="color:var(--primary); font-size:10px; font-weight:700; margin-top:2px;"><i class="fa fa-circle" style="font-size:8px;"></i> LIVE</div>
+                </div>
             </div>
  <!-- ❤️ MOVIE PLAYER JAISA CAPSULE FAVORITE BUTTON -->
             <button id="livePlayerFavBtn" class="action-btn" style="flex:unset; width:auto; padding:7px 14px; border-radius:22px;">
@@ -3769,10 +3789,11 @@ body:has(#livePage[style*="flex"]) header {
 
         <div class="scrollable-content" id="liveScrollContainer">
             <div id="liveBannerAdSlot"></div>
-            <!-- 🌟 2026 NEXT-GEN LIVE TV CATEGORY CAPSULES -->
-            <div class="live-cat-scroll">
-                <!-- 1. All (2026 LIVE SATELLITE RADAR BROADCAST) -->
-                <div class="live-cat-pill active" onclick="window.filterLiveCategory('all', this)">
+            <!-- 🌟 2026 NEXT-GEN LIVE TV CATEGORY CAPSULES IN A BOX -->
+            <div class="live-cat-wrapper">
+                <div class="live-cat-scroll">
+                    <!-- 1. All (2026 LIVE SATELLITE RADAR BROADCAST) -->
+                    <div class="live-cat-pill active" onclick="window.filterLiveCategory('all', this)">
                     <div class="broadcast-live-icon">
                         <svg viewBox="0 0 24 24">
                             <!-- Center Broadcast Satellite Dot -->
@@ -3812,7 +3833,8 @@ body:has(#livePage[style*="flex"]) header {
                     <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17" cy="13" r="1" fill="currentColor"/></svg>
                     <span>Kids & Toons</span>
                 </div>
-            </div>
+                </div> <!-- live-cat-scroll band -->
+            </div> <!-- live-cat-wrapper box band -->
 
             <!-- 📺 Missing Channels Grid & Closing Brackets -->
             <div class="live-grid-container-4" id="liveChannelGrid"></div>
@@ -3853,18 +3875,13 @@ body:has(#livePage[style*="flex"]) header {
 
     <!-- 💖 4. 2026 ULTRA-LUXURY FAVORITES VAULT -->
     <div id="favPage" class="full-page">
-        <!-- Header (With WhatsApp Share on Right) -->
-        <div class="page-header" style="justify-content: space-between;">
+        <div class="page-header">
             <div style="display:flex; align-items:center; gap:12px;">
                 <svg viewBox="0 0 24 24" onclick="window.backToHome()" style="width:20px; height:20px; cursor:pointer; fill:none; stroke:#ffffff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                 <span style="font-weight:800; font-size:15px; color:#fff; display:flex; align-items:center; gap:8px;">
                     <svg viewBox="0 0 24 24" style="width:18px; height:18px; fill:var(--primary); stroke:var(--primary);"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                     My Favorites Vault
                 </span>
-            </div>
-            <!-- 📲 Right Side WhatsApp Share Button -->
-            <div class="header-whatsapp-btn" onclick="window.shareAppViaWhatsApp()" style="margin-left:auto;">
-                <i class="fab fa-whatsapp"></i> <span>Share</span>
             </div>
         </div>
 
@@ -3939,8 +3956,8 @@ body:has(#livePage[style*="flex"]) header {
     </div>
     
 <div id="profilePage" class="full-page">
-<!-- Profile Header (With WhatsApp Share on Right) -->
-        <div class="page-header" style="justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08);">
+<!-- Profile Header -->
+        <div class="page-header" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
             <div style="display:flex; align-items:center; gap:12px;">
                 <svg viewBox="0 0 24 24" onclick="window.backToHome()" style="width:20px; height:20px; cursor:pointer; fill:none; stroke:#ffffff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                 <span style="font-weight:800; font-size:15px; color:#fff; display:flex; align-items:center; gap:8px;">
@@ -3948,12 +3965,8 @@ body:has(#livePage[style*="flex"]) header {
                     My Profile
                 </span>
             </div>
-            <!-- 📲 Right Side WhatsApp Share Button -->
-            <div class="header-whatsapp-btn" onclick="window.shareAppViaWhatsApp()" style="margin-left:auto;">
-                <i class="fab fa-whatsapp"></i> <span>Share</span>
-            </div>
         </div>
-        
+            
         <div class="profile-page-container">
             <!-- Modern Luxury Glass Card -->
             <div class="profile-glass-card">
@@ -4253,12 +4266,12 @@ body:has(#livePage[style*="flex"]) header {
         <!-- 📝 Overview Description Box (Ab Upar Aa Gaya) -->
         <div id="movieDescArea" style="padding: 10px 16px 8px;"></div>
         
-        <!-- 2. More in this Category (Ab Description Ke Neechay Aayega) -->
+        <!-- 2. More in this Category (Tamasha Vertical List Style) -->
         <div style="padding: 6px 0 30px;">
             <div class="section-header">
                 <div class="section-title">More in this Category</div>
             </div>
-            <div class="movie-scroll" id="relatedCategoryMovies"></div>
+            <div class="related-vertical-list" id="relatedCategoryMovies"></div>
         </div>
 </div>
 
@@ -4432,7 +4445,7 @@ window.renderMovieCard = (m, isGrid = false) => {
                         </div>
                     ` : ''}
 
-                    <div class="live-item" onclick="window.playLive('${c.url}', '${rawName.replace(/'/g, "\\'")}', '${c.id}')">
+                    <div class="live-item" onclick="window.playLive('${c.url}', '${rawName.replace(/'/g, "\\'")}', '${c.id}', '${c.thumb || ''}')">
                         <img src="${c.thumb}" alt="${cleanDisplayName}" loading="eager" decoding="async">
                     </div>
                     <div class="channel-title-text ${showVipBadge ? 'vip-chan-title' : ''}">
@@ -4465,19 +4478,22 @@ window.renderMovieCard = (m, isGrid = false) => {
             return { isSeries: false, seriesName: cleanNoVip || raw, epNum: 1, isVip: isVip };
         };
 
-        // Group Movies into 1 Single Card on Home & View All
         window.groupMoviesBySeries = (movieList) => {
             const grouped = [];
             const seriesTracker = {};
 
             (movieList || []).forEach(m => {
                 if (!m) return;
-                const info = window.parseSeriesData(m.title || m.name);
+                const rawTitle = m.title || m.name || '';
+                const info = window.parseSeriesData(rawTitle);
                 const mCat = (m.category || '').toLowerCase();
                 const movieIsVip = (m.isVip === true) || info.isVip || mCat.includes('vip');
 
-                if (info.isSeries) {
-                    const key = (m.category || '') + '_' + info.seriesName.toLowerCase();
+                // 🧠 Advanced Series Name Normalization (Spelling ya spaces ka farq khatam karne ke liye)
+                const cleanKeyName = info.seriesName.toLowerCase().replace(/[^a-z0-9]/g, '').trim();
+
+                if (info.isSeries && cleanKeyName.length > 1) {
+                    const key = (m.category || 'default') + '_' + cleanKeyName;
                     if (!seriesTracker[key]) {
                         seriesTracker[key] = {
                             ...m,
@@ -4488,21 +4504,30 @@ window.renderMovieCard = (m, isGrid = false) => {
                         };
                         grouped.push(seriesTracker[key]);
                     } else if (movieIsVip) {
-                        // Agar kisi aik episode par bhi VIP hai to poori series VIP ban jayegi
                         seriesTracker[key].isVipSeries = true;
                     }
-                    seriesTracker[key].episodes.push({ 
-                        ...m, 
-                        epNum: info.epNum,
-                        isVip: movieIsVip 
-                    });
+                    
+                    // Check karein ke same episode number pehle se to nahi add hua
+                    const existingEp = seriesTracker[key].episodes.find(ep => ep.epNum === info.epNum);
+                    if (!existingEp) {
+                        seriesTracker[key].episodes.push({ 
+                            ...m, 
+                            epNum: info.epNum,
+                            isVip: movieIsVip 
+                        });
+                    }
                 } else {
                     grouped.push(m);
                 }
             });
 
+            // Episodes ko number ke hisab se strictly sort karna (1, 2, 3...)
             Object.values(seriesTracker).forEach(s => {
-                if (s.episodes) s.episodes.sort((a, b) => a.epNum - b.epNum);
+                if (s.episodes && s.episodes.length > 0) {
+                    s.episodes.sort((a, b) => a.epNum - b.epNum);
+                    // Badge ke liye total episodes update kar dena
+                    s.totalEpisodesCount = s.episodes.length;
+                }
             });
 
             return grouped;
@@ -4700,7 +4725,7 @@ window.renderHomeCategoryBar = (categoriesList) => {
                 }
             }
         };
-        
+          
         // 🚀 0.001s GUARANTEED INSTANT MEMORY RENDER WITH SHIMMER SKELETON
 window.executeInstantRender = () => {
     try {
@@ -5089,12 +5114,25 @@ document.addEventListener('fullscreenchange', () => {
 
         function registerRealDeviceView(movieId) {
             if (!movieId) return;
+            
+            // Session storage check taake ek dafa app kholne par dubara count na ho
+            const sessionKey = 'session_viewed_' + movieId;
+            if (sessionStorage.getItem(sessionKey)) return;
+
             const viewKey = 'mm_viewed_' + movieId;
             const lastViewed = localStorage.getItem(viewKey);
             const now = Date.now();
+            
+            // 24 Hours (86400000 ms) ka strict check
             if (!lastViewed || (now - parseInt(lastViewed)) > 86400000) {
                 localStorage.setItem(viewKey, now.toString());
-                try { update(ref(db, `movies/${movieId}`), { views: increment(1) }); } catch(e){}
+                sessionStorage.setItem(sessionKey, 'true');
+                try { 
+                    update(ref(db, `movies/${movieId}`), { views: increment(1) }); 
+                } catch(e){}
+            } else {
+                // Agar 24 ghante nahi guzrey toh session mein save kar do taake is session mein na barhe
+                sessionStorage.setItem(sessionKey, 'true');
             }
         }
 
@@ -5481,7 +5519,7 @@ document.addEventListener('click', () => {
     document.querySelectorAll('.hls-quality-menu').forEach(m => m.classList.remove('show'));
 });
 
-        window.playLive = (url, title, id) => {
+        window.playLive = (url, title, id, thumbUrl = '') => {
             // 🛑 AGAR PEHLE SE KOI CHOTI SCREEN CHAL RAHI HO TOH FORAN BAND KARO!
             if (typeof window.exitMiniPlayer === 'function') {
                 window.exitMiniPlayer();
@@ -5491,6 +5529,8 @@ document.addEventListener('click', () => {
            
             // 👑 1. Channel Par VIP Check (Admin Checkbox + Title Match)
             const channelObj = (window.allChannels || []).find(x => String(x.id) === String(id)) || {};
+            if (!thumbUrl && channelObj.thumb) thumbUrl = channelObj.thumb;
+            
             const isVipChan = (channelObj.isVip === true) || /\b(vip)\b|\[vip\]|\(vip\)/i.test(rawChannelName);
             if (isVipChan && !window.isUserVIPActive()) {
                 document.getElementById('vipLockedContentName').innerText = 'Unlock All VIP Movies, Anime & Live Channels';
@@ -5507,6 +5547,16 @@ document.addEventListener('click', () => {
             if (bar) {
                 bar.style.display = 'flex';
                 document.getElementById('playingChannelTitle').innerText = window.cleanTitleName(title);
+                
+                const logoEl = document.getElementById('playingChannelLogo');
+                if (logoEl) {
+                    if (thumbUrl) {
+                        logoEl.src = thumbUrl;
+                        logoEl.style.display = 'block';
+                    } else {
+                        logoEl.style.display = 'none';
+                    }
+                }
             
             // 🚫 Player bar se VIP badge hamesha ke liye hide
                 const vipPill = document.getElementById('liveChannelVipBadge');
@@ -5645,22 +5695,30 @@ document.addEventListener('click', () => {
                 </div>
             `;
 
-                // 📝 Overview (Description) Box
+                // Overview box removed successfully
             const descArea = document.getElementById('movieDescArea');
-            if (descArea) {
-                descArea.innerHTML = `
-                    <div class="desc-text" style="margin:0;">
-                        <b style="color:#fff; display:block; margin-bottom:4px;"><i class="fa fa-align-left" style="color:var(--primary); margin-right:5px;"></i> Overview:</b>
-                        ${m.desc ? m.desc : 'No detailed description available for this movie.'}
-                    </div>
-                `;
-            }
+            if (descArea) descArea.innerHTML = '';
 
             const relatedBox = document.getElementById('relatedCategoryMovies');
             if (relatedBox) {
-                const sameCatMovies = window.allMovies.filter(item => (item.category || '').trim().toLowerCase() === (m.category || '').trim().toLowerCase() && String(item.id) !== String(m.id)).slice(0, 8);
-                const fallbackMovies = sameCatMovies.length ? sameCatMovies : window.allMovies.filter(item => String(item.id) !== String(m.id)).slice(0, 8);
-                relatedBox.innerHTML = fallbackMovies.map(item => window.renderMovieCard(item)).join('') || '<p style="color:#666; font-size:11px; padding:10px;">No more movies in this category.</p>';
+                const sameCatMovies = window.allMovies.filter(item => (item.category || '').trim().toLowerCase() === (m.category || '').trim().toLowerCase() && String(item.id) !== String(m.id)).slice(0, 10);
+                const fallbackMovies = sameCatMovies.length ? sameCatMovies : window.allMovies.filter(item => String(item.id) !== String(m.id)).slice(0, 10);
+                
+                relatedBox.innerHTML = fallbackMovies.map(item => {
+                    const cleanItemTitle = window.cleanTitleName ? window.cleanTitleName(item.title || item.name) : (item.title || item.name);
+                    const itemDesc = item.desc ? item.desc : 'No detailed description available for this movie.';
+                    return `
+                        <div class="related-v-card" onclick="window.playMovie('${item.id}')">
+                            <div class="related-v-thumb">
+                                <img src="${item.thumb}" alt="${cleanItemTitle}" loading="lazy">
+                            </div>
+                            <div class="related-v-info">
+                                <h4 class="related-v-title">${cleanItemTitle}</h4>
+                                <p class="related-v-desc-box">${itemDesc}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('') || '<p style="color:#666; font-size:11px; padding:10px; text-align:center;">No more movies in this category.</p>';
             }
 
             startNativePlayer('moviePlayerWrapper', m.url, false, m.id);
@@ -7424,6 +7482,46 @@ window.removeProfilePhoto = (event) => {
             }, 600);
         };
     </script>
+     
+     <script>
+    // 🎬 2026 Professional IN / OUT Header Text Switcher Engine
+        (function() {
+            window.addEventListener('DOMContentLoaded', function() {
+                const titleEl = document.getElementById('animatedHeaderTitle');
+                if (!titleEl) return;
+
+                let state = 0; // 0 = MOVIE MASTER, 1 = ONLINE STREAMING
+
+                setInterval(() => {
+                    // 1. Pehle OUT animation class lagao (Text neechay se gayab hoga)
+                    titleEl.classList.remove('text-anim-in');
+                    titleEl.classList.add('text-anim-out');
+
+                    setTimeout(() => {
+                        // 2. Text change karo
+                        if (state === 0) {
+                        // 1. Free Movies Channels (Multi-color)
+                        titleEl.innerHTML = `<span style="color: #ffd700; font-weight: 900;">free</span> <span style="color: #ff3838; font-weight: 900;">movies</span> <span style="color: #3b82f6; font-weight: 900;">channels</span>`;
+                        state = 1;          
+                    } else if (state === 1) {
+                        // 2. Developer Hamza (Cyan & White Glowing Style)
+                        titleEl.innerHTML = `<span style="color: #94a3b8; font-size: 11px; font-weight: 700; letter-spacing: 1px; display: block; line-height: 1;">DEVELOPER</span><span style="background: linear-gradient(135deg, #00f2fe, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 8px rgba(0,242,254,0.5));">HAMZA</span>`;
+                        state = 2;
+                    } else {
+                        // 3. Movie Master (Original Brand)
+                        titleEl.innerHTML = `<span style="color: #ffffff;">MOVIE </span><span style="background: linear-gradient(135deg, #ff1a40, #e50914); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">MASTER</span>`;
+                        state = 0;
+                    }
+
+                        // 3. Phir IN animation class lagao (Naya text upar se smooth aayega)
+                        titleEl.classList.remove('text-anim-out');
+                        titleEl.classList.add('text-anim-in');
+                    }, 400); // 0.4 second out complete hone ke baad text badlega
+
+                }, 6000); // Har 6 second baad repeat hoga
+            });
+        })();
+</script>
      
 </body>
 </html>
