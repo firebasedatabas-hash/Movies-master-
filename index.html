@@ -827,6 +827,13 @@ header {
     background: #12141c; 
 }
 
+.card-img-wrap img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* 👈 Poster bilkul fit ho jayegi aur background dark match ho jayega */
+    object-position: center !important;
+}
+
 /* 🔴 2026 NEXT-GEN LIVE STREAM BADGE WITH PULSING GREEN DOT */
 .card-live-badge {
     position: absolute;
@@ -3584,94 +3591,6 @@ body:has(#livePage[style*="flex"]) header {
     })();
 </script>
 
-<!-- 📍 VEHARI EXCLUSIVE GPS LOCK OVERLAY (RESTORED CARD) -->
-    <div id="vehariGpsLockScreen">
-        <div class="gps-lock-card">
-            <div class="gps-icon-circle">
-                <i class="fa fa-map-marked-alt"></i>
-            </div>
-            <h2 style="font-size:19px; font-weight:900; color:#fff; margin:0 0 6px;">LOCATION RESTRICTED</h2>
-            <p style="font-size:11.5px; color:#94a3b8; line-height:1.6; margin:0 0 14px;">
-                Yeh app sirf <b>Vehari (35 KM Radius)</b> ki hudood ke andar chal sakti hai.<br>
-                <span style="color:#ffffff; font-size:10.5px; font-weight:700; display:inline-block; margin-top:5px; text-shadow:0 0 10px rgba(255,255,255,0.45); letter-spacing:0.2px;">
-                    (Jaise Vehari, Burewala, Luddan, Tibba Sultanpur aur Karampur ke qareeb wale log asani se chala saken ge).
-                </span>
-            </p>
-            <div style="font-size:10px; font-weight:700; color:#cbd5e1; background:rgba(255,255,255,0.06); padding:7px 12px; border-radius:10px; width:100%; border:1px solid rgba(255,255,255,0.1);">
-                Status: <span id="vehariGpsStatusText" style="color:#e50914;">Location Required</span>
-            </div>
-            <button class="gps-btn-retry" onclick="window.verifyVehariGps()">
-                <i class="fa fa-crosshairs" style="margin-right:6px;"></i> Verify My Location
-            </button>
-        </div>
-    </div>
-
-    <!-- 🎯 ASLI HARDWARE GPS DISTANCE CALCULATOR SCRIPT -->
-    <script>
-        (function() {
-            // 📍 Vehari City Center Coordinates (Latitude & Longitude)
-            const VEHARI_LAT = 30.0452;
-            const VEHARI_LNG = 72.3489;
-            const MAX_ALLOWED_DISTANCE_KM = 35; // 👈 Vehari + Burewala + Mailsi (35 KM Radius)
-
-            // Do points ke darmiyan zameen ka asli fasla nikalne ka formula (Haversine Formula)
-            function calculateDistance(lat1, lon1, lat2, lon2) {
-                const R = 6371; // Zameen ka radius KM mein
-                const dLat = (lat2 - lat1) * Math.PI / 180;
-                const dLon = (lon2 - lon1) * Math.PI / 180;
-                const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                          Math.sin(dLon/2) * Math.sin(dLon/2);
-                const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-                return R * c; // Kilometers mein fasla
-            }
-
-            window.verifyVehariGps = function() {
-                const lockScreen = document.getElementById('vehariGpsLockScreen');
-                const statusText = document.getElementById('vehariGpsStatusText');
-
-                if (!navigator.geolocation) {
-                    if (statusText) statusText.innerText = "GPS not supported on device";
-                    if (lockScreen) lockScreen.style.display = 'flex';
-                    return;
-                }
-
-                if (statusText) statusText.innerText = "Checking GPS Location...";
-
-                navigator.geolocation.getCurrentPosition(
-                    function(position) {
-                        const userLat = position.coords.latitude;
-                        const userLng = position.coords.longitude;
-
-                        // Vehari se fasla check karein
-                        const distance = calculateDistance(userLat, userLng, VEHARI_LAT, VEHARI_LNG);
-
-                        if (distance <= MAX_ALLOWED_DISTANCE_KM) {
-                            // User Vehari ke 35 KM ke andar hai -> ALLOW APP!
-                            if (lockScreen) lockScreen.style.display = 'none';
-                            document.body.style.overflow = 'auto';
-                        } else {
-                            // User Vehari se bahar kisi aur shehar mein hai -> BLOCK!
-                            if (statusText) statusText.innerText = `You are ${Math.round(distance)} KM away from Vehari (Blocked)`;
-                            if (lockScreen) lockScreen.style.display = 'flex';
-                            document.body.style.overflow = 'hidden';
-                        }
-                    },
-                    function(error) {
-                        // Agar user location permission deny kar de
-                        if (statusText) statusText.innerText = "Location permission denied. Please Allow GPS.";
-                        if (lockScreen) lockScreen.style.display = 'flex';
-                        document.body.style.overflow = 'hidden';
-                    },
-                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-                );
-            };
-
-            // App khulte hi check karein
-            window.addEventListener('DOMContentLoaded', window.verifyVehariGps);
-        })();
-    </script>
-
 <!-- 💻 RESPONSIVE HEADER (MOBILE + DESKTOP CINEMA MENU) -->
 <header>
     <div class="logo" onclick="window.showNav('homePage')" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
@@ -4488,8 +4407,7 @@ body:has(#livePage[style*="flex"]) header {
             window.open(`https://api.whatsapp.com/send?text=${shareMsg}`, '_blank');
         };
 
-        // 🌟 AUTO-DETECT CARD RATIO (POSTER VS YOUTUBE)
-window.checkCardRatio = (img) => {
+        window.checkCardRatio = (img) => {
     const apply = () => {
         if (img.naturalWidth && img.naturalHeight && (img.naturalWidth / img.naturalHeight > 1.2)) {
             const card = img.closest('.card-rect');
