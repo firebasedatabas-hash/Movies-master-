@@ -1405,21 +1405,21 @@ body.light-mode-active .live-cat-pill.active {
 
 /* 🍏 2026 APPLE & NETFLIX LUXURY LIVE TV CATEGORY PILLS CONTAINER */
 .live-cat-wrapper {
-    background: rgba(18, 20, 28, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-radius: 20px;
-    padding: 8px 10px;
-    margin: 10px 14px 6px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    background: transparent !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 6px 0 2px !important;
 }
 
 .live-cat-scroll {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding: 2px 4px;
+    padding: 2px 14px 4px !important;
+    margin-bottom: -4px !important;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 }
@@ -1458,9 +1458,9 @@ body.light-mode-active .live-cat-pill.active {
 /* 🔴 NETFLIX LUXURY ACTIVE PILL (BEKAR CYAN RANG 100% KHATAM) */
 .live-cat-pill.active {
     color: #ffffff !important;
-    background: linear-gradient(135deg, var(--primary), var(--primary-accent)) !important;
-    border-color: rgba(255, 255, 255, 0.25) !important;
-    box-shadow: 0 4px 15px var(--primary-glow) !important;
+    background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    box-shadow: none !important;
 }
 
 .live-cat-pill svg {
@@ -1734,11 +1734,14 @@ body.light-mode-active .live-cat-pill.active {
         .adsterra-320x50-box { 
     display: block !important;
     text-align: center;
-    margin: 12px auto;
+    margin: 4px auto !important;
+    padding: 0 !important;
     width: 100%;
+    background: transparent !important;
+    border: none !important;
     overflow: hidden;
 }
-
+        
         /* 🍏 2026 DESIGN 1: APPLE visionOS LIQUID FROSTED GLASS NAVIGATION BAR */
         .bottom-nav-container {
             position: fixed !important;
@@ -2839,24 +2842,67 @@ body:has(#livePage[style*="flex"]) header {
     box-shadow: 0 0 10px var(--primary);
 }
 
-/* 📜 CLEAN TAMASHA VERTICAL MOVIE LIST STYLE (NO BORDER LINES) */
+/* 📜 CLEAN TAMASHA VERTICAL MOVIE LIST STYLE (LINE-BY-LINE & NO DESC) */
 .related-vertical-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     padding: 6px 16px 35px;
 }
 
 .related-v-card {
     display: flex;
-    align-items: flex-start; /* 👈 Yeh poore card ke text ko poster ke hisab se bilkul upar le aayega */
+    align-items: center; /* 👈 Poster aur Title bilkul aamne-saamne center line mein rahenge */
     gap: 14px;
-    background: rgba(14, 16, 24, 0.65);
-    border: none !important;
-    border-radius: 10px;
-    padding: 10px;
+    background: rgba(14, 16, 24, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 8px 12px;
     cursor: pointer;
     transition: transform 0.2s ease, background 0.2s ease;
+    width: 100%;
+}
+
+.related-v-card:active {
+    transform: scale(0.97);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.related-v-thumb {
+    width: 65px;
+    height: 90px; /* 👈 Compact, neat vertical movie poster size */
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    background: #000;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.related-v-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.related-v-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.related-v-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
 }
 
 .related-v-card:active {
@@ -3636,25 +3682,12 @@ body:has(#livePage[style*="flex"]) header {
 
     <!-- 🔍 Top Right Search & Profile Avatar Side-by-Side Area -->
 <div class="header-right-actions">
-    <!-- ☀️🌙 Professional Dark/Light Theme Toggle Button -->
-    <div class="header-search-icon-btn" id="themeToggleBtn" onclick="window.toggleAppThemeMode()" title="Toggle Dark/Light Mode">
-        <svg id="themeToggleIcon" viewBox="0 0 24 24">
-            <!-- Default Moon Icon (Dark Mode active state) -->
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-    </div>
-
-    <!-- Header Search Icon -->
-    <div class="header-search-icon-btn" onclick="window.showNav('searchPage')" title="Search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-    </div>
-
-    <!-- Profile Avatar (Agar photo hogi tabhi dikhegi, code niche handle kar raha hai) -->
-    <div class="header-avatar-wrap" id="headerAvatarBtn" onclick="window.showNav('profilePage')" title="My Profile" style="display:none;">
-        <div class="header-avatar-inner">
-            <img id="headerAvatarImg" alt="Profile">
-        </div>
-    </div>
+    <!-- 🔍 Header Search Icon Only -->
+ <div class="header-right-actions">
+     <div class="header-search-icon-btn" onclick="window.showNav('searchPage')" title="Search">
+         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+     </div>
+ </div>
 </div>
 </header>
 
@@ -3787,9 +3820,8 @@ body:has(#livePage[style*="flex"]) header {
 
         <div class="scrollable-content" id="liveScrollContainer">
             <div id="liveBannerAdSlot"></div>
-            <!-- 🌟 2026 NEXT-GEN LIVE TV CATEGORY CAPSULES IN A BOX -->
-            <div class="live-cat-wrapper">
-                <div class="live-cat-scroll">
+            <!-- 🌟 LIVE TV CATEGORY CAPSULES -->
+         <div class="live-cat-scroll" style="padding: 4px 12px;">
                     <!-- 1. All (2026 LIVE SATELLITE RADAR BROADCAST) -->
                     <div class="live-cat-pill active" onclick="window.filterLiveCategory('all', this)">
                     <div class="broadcast-live-icon">
@@ -3874,14 +3906,13 @@ body:has(#livePage[style*="flex"]) header {
     <!-- 💖 4. 2026 ULTRA-LUXURY FAVORITES VAULT -->
     <div id="favPage" class="full-page">
     <div class="page-header">
-        <div style="display:flex; align-items:center; gap:12px;">
-            <svg viewBox="0 0 24 24" onclick="window.backToHome()" style="width:20px; height:20px; cursor:pointer; fill:none; stroke:#ffffff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span style="font-weight:800; font-size:15px; color:#fff; display:flex; align-items:center; gap:8px;">
-                <svg viewBox="0 0 24 24" style="width:18px; height:18px; fill:var(--primary); stroke:var(--primary);"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                My Favorites Vault
-            </span>
-        </div>
-    </div>
+     <div style="display:flex; align-items:center; gap:12px;">
+         <svg viewBox="0 0 24 24" onclick="window.backToHome()" style="width:20px; height:20px; cursor:pointer; fill:none; stroke:#ffffff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+         <span style="font-weight:800; font-size:15px; color:#fff;">
+             My Favorites Vault
+         </span>
+     </div>
+ </div>
 
     <!-- 🌟 FAVORITES PAGE BANNER AD -->
     <div class="adsterra-320x50-box" style="margin: 12px auto 0;">
@@ -3986,15 +4017,14 @@ body:has(#livePage[style*="flex"]) header {
     
 <div id="profilePage" class="full-page">
 <!-- Profile Header -->
-        <div class="page-header" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <div style="display:flex; align-items:center; gap:12px;">
-                <svg viewBox="0 0 24 24" onclick="window.backToHome()" style="width:20px; height:20px; cursor:pointer; fill:none; stroke:#ffffff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                <span style="font-weight:800; font-size:15px; color:#fff; display:flex; align-items:center; gap:8px;">
-                    <svg viewBox="0 0 24 24" style="width:18px; height:18px; fill:none; stroke:var(--primary); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    My Profile
-                </span>
-            </div>
-        </div>
+     <div class="page-header" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+         <div style="display:flex; align-items:center; gap:12px;">
+             <svg viewBox="0 0 24 24" onclick="window.backToHome()" style="width:20px; height:20px; cursor:pointer; fill:none; stroke:#ffffff; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+             <span style="font-weight:800; font-size:15px; color:#fff;">
+                 My Profile
+             </span>
+         </div>
+     </div>
             
         <!-- 🌟 PROFILE PAGE BANNER AD -->
         <div class="adsterra-320x50-box" style="margin: 12px auto 0;">
@@ -4012,214 +4042,10 @@ body:has(#livePage[style*="flex"]) header {
         </div>
 
         <div class="profile-page-container">
-            <!-- Modern Luxury Glass Card -->
-            <div class="profile-glass-card">
-                
-                <!-- Avatar (Clean Frosted Border, NO RED CIRCLE) -->
-                <div class="profile-avatar-box" onclick="document.getElementById('avatarFileInput').click()">
-                    <div id="profileAvatarDisplay" class="profile-avatar-circle">
-                        <svg viewBox="0 0 24 24" id="profileAvatarIcon" class="profile-default-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                        <img id="profileAvatarImg" alt="Profile">
-                    </div>
-                    <!-- Minimalist Camera Badge -->
-                    <div class="profile-camera-badge">
-                        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-                    </div>
-                    <!-- 🗑️ Profile Photo Reset / Delete Button -->
-                    <div class="profile-remove-badge" id="profileRemoveBtn" onclick="window.removeProfilePhoto(event)" title="Remove Photo">
-                        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    </div>
-                </div>
-
-                <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="window.handleAvatarUpload(event)">
-                
-                <h3 id="profileNameDisplay" class="profile-display-name">Profile</h3>
-                
-                <!-- Name Input Box with SVG Icon -->
-                <div class="profile-field-wrap">
-                    <label class="profile-field-label">YOUR NAME</label>
-                    <div class="profile-input-container">
-                        <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                        <input type="text" id="profileNameInput" placeholder="Enter your name..." autocomplete="off">
-                    </div>
-                </div>
-
-                <!-- Modern Save Profile Button -->
-                <button class="profile-save-action-btn" onclick="window.saveUserProfile()">
-                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span>Save Profile</span>
-                </button>
-            </div>
             
             <!-- 🌟 2026 ULTRA-MODERN LUXURY FEATURE MENU (CUSTOM ICONS) -->
             <div class="profile-menu-container">
-                
-                <!-- 🌟 ULTRA-VIP HD WALLPAPERS & THEMES (WITH LIGHT CONTROLLER) -->
-                <div class="wa-theme-box">
-                    <div class="wa-theme-top-row">
-                        <span class="wa-theme-title">
-                            <svg viewBox="0 0 24 24" style="width:16px; height:16px; fill:var(--primary);"><path d="M21 3H3C2 3 1 4 1 5v14c0 1 1 2 2 2h18c1 0 2-1 2-2V5c0-1-1-2-2-2zm0 16H3V5h18v14zM5 15l3.5-4.5 2.5 3.01L14.5 9l4.5 6H5z"/></svg>
-                            VIP Wallpapers & Themes
-                        </span>
-                        <span id="activeThemeName" class="wa-theme-active-tag">Stealth Dark</span>
-                    </div>
-
-                    <!-- 🌟 2026 LUXURY BRIGHTNESS ROW -->
-                    <div class="wa-brightness-row">
-                        <!-- ☀️ 2026 Vector Sun Icon -->
-                        <button class="wa-bright-btn" onclick="window.setWallpaperLightness(0.55)">
-                            <svg viewBox="0 0 24 24" class="wa-bright-svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-                            <span>Light</span>
-                        </button>
-                        
-                        <input type="range" min="0.30" max="0.92" step="0.05" id="waDimSlider" class="wa-bright-slider" oninput="window.setWallpaperLightness(this.value)">
-                        
-                        <!-- 🌙 2026 Vector Crescent Moon Icon -->
-                        <button class="wa-bright-btn" onclick="window.setWallpaperLightness(0.85)">
-                            <svg viewBox="0 0 24 24" class="wa-bright-svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                            <span>Dark</span>
-                        </button>
-                    </div>
-
-                    <div class="wa-theme-scroll-row">
-                        
-                        <!-- ➕ GALLERY SE APNA WALLPAPER LAGANE KA VIP CARD -->
-                        <div class="wa-card upload-card" id="customUploadCard" onclick="window.triggerCustomUpload()">
-                            <div class="upload-plus-box" id="uploadPlusBox">
-                                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                            </div>
-                            <div class="wa-card-label" id="customUploadLabel">Add Custom</div>
-                            <!-- 🗑️ Custom Wallpaper Delete Button -->
-                            <div class="custom-del-badge" id="customDelBadge" onclick="window.deleteCustomWallpaper(event)" title="Delete My Wallpaper">
-                                <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                            </div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-                        <input type="file" id="customWallFileInput" accept="image/*" style="display:none;" onchange="window.onCustomWallpaperSelected(event)">
-                        
-                        <!-- 1. Stealth Cinema -->
-                        <div class="wa-card active" onclick="window.setAppTheme('stealth', this)" style="background: #090a0f;">
-                            <div class="wa-card-label">Cinema Noir</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 2. Neon Fluid Curves (Aapka Wallpaper 1) -->
-                        <div class="wa-card" onclick="window.setAppTheme('neoncurves', this)" style="background-image: url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Neon Fluid</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 3. Cyber TikTok Glitch (Aapka Wallpaper 2) -->
-                        <div class="wa-card" onclick="window.setAppTheme('cyberglictch', this)" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Cyber Glitch</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 4. Spider-Man Marvel (Aapka Wallpaper 5) -->
-                        <div class="wa-card" onclick="window.setAppTheme('spiderman', this)" style="background-image: url('https://images.unsplash.com/photo-1635805737707-575885ab0820?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Spider-Man</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 5. Burj Khalifa Sunset (Aapka Wallpaper 3 & 4) -->
-                        <div class="wa-card" onclick="window.setAppTheme('burjsunset', this)" style="background-image: url('https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Burj Sunset</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 6. Burj Khalifa Gold (Aapka Wallpaper 6) -->
-                        <div class="wa-card" onclick="window.setAppTheme('burjgold', this)" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Dubai Gold</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 7. Anime Cyber Warrior -->
-                        <div class="wa-card" onclick="window.setAppTheme('animewarrior', this)" style="background-image: url('https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Anime Hunter</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 8. Iron Man Arc Reactor -->
-                        <div class="wa-card" onclick="window.setAppTheme('ironman', this)" style="background-image: url('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Iron Reactor</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 9. Batman Dark Knight -->
-                        <div class="wa-card" onclick="window.setAppTheme('darkknight', this)" style="background-image: url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Dark Knight</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 10. Lamborghini Supercar -->
-                        <div class="wa-card" onclick="window.setAppTheme('supercar', this)" style="background-image: url('https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Lamborghini</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 11. Ferrari Neon Drift -->
-                        <div class="wa-card" onclick="window.setAppTheme('ferrari', this)" style="background-image: url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Ferrari Red</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 12. Matrix Code Rain -->
-                        <div class="wa-card" onclick="window.setAppTheme('matrixcode', this)" style="background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Matrix Code</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 13. Retro 80s Synthwave -->
-                        <div class="wa-card" onclick="window.setAppTheme('synthwave', this)" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Synthwave</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 14. Lost Astronaut in Deep Space -->
-                        <div class="wa-card" onclick="window.setAppTheme('astronaut', this)" style="background-image: url('https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Astronaut</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 15. UEFA Champions Stadium -->
-                        <div class="wa-card" onclick="window.setAppTheme('stadium', this)" style="background-image: url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Live Stadium</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 16. Neon Tokyo Cyber City -->
-                        <div class="wa-card" onclick="window.setAppTheme('tokyoneon', this)" style="background-image: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Cyber Tokyo</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 17. Deep Cosmic Galaxy -->
-                        <div class="wa-card" onclick="window.setAppTheme('galaxy', this)" style="background-image: url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Deep Galaxy</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 18. Neon Beast Animal Spirit -->
-                        <div class="wa-card" onclick="window.setAppTheme('neonspirit', this)" style="background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Neon Spirit</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 19. Dubai Downtown Twilight -->
-                        <div class="wa-card" onclick="window.setAppTheme('dubainight', this)" style="background-image: url('https://images.unsplash.com/photo-1518684079-3c830dcef090?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Dubai Night</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                        <!-- 20. Misty Dark Emerald Forest -->
-                        <div class="wa-card" onclick="window.setAppTheme('darkforest', this)" style="background-image: url('https://images.unsplash.com/photo-1511497584788-87676104235f?w=500&auto=format&fit=crop&q=80');">
-                            <div class="wa-card-label">Dark Forest</div>
-                            <div class="wa-check-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></div>
-                        </div>
-
-                    </div>
-                </div>
-                
+                     
                 <!-- 1. Stats Row (Favorites & VIP Side-by-Side 2 Columns) -->
                 <div class="profile-stats-card">
                     
@@ -4296,27 +4122,30 @@ body:has(#livePage[style*="flex"]) header {
         <!-- 1. Title, Views & Buttons -->
         <div id="movieDetailsArea" class="movie-details-box"></div>
         
-        <!-- 📱 TAMASHA APP TABS (INFO & EPISODES) -->
-        <div id="tamashaTabsArea" style="display:none;">
-            <div class="tamasha-tabs-bar">
-                <button class="tamasha-tab-btn active" id="tabBtnEpisodes" onclick="window.switchTamashaTab('episodes', this)">EPISODES</button>
-                <button class="tamasha-tab-btn" id="tabBtnInfo" onclick="window.switchTamashaTab('info', this)">INFO</button>
-            </div>
-            
-            <!-- Episodes List -->
-            <div id="tamashaEpisodesContainer" class="tamasha-ep-list"></div>
-        </div>
+        <!-- 1. Title, Views & Buttons -->
+     <div id="movieDetailsArea" class="movie-details-box"></div>
+     
+     <!-- 🌟 VIDEO PLAYER PAGE BANNER AD -->
+     <div class="adsterra-320x50-box">
+         <script type="text/javascript">
+             atOptions = {
+                 'key' : '1b2b85c3bc9de39e1cdc2aa3d57ac9d7',
+                 'format' : 'iframe',
+                 'height' : 50,
+                 'width' : 320,
+                 'params' : {}
+             };
+         </script>
+         <script type="text/javascript" src="https://www.highrevenueformat.com/1b2b85c3bc9de39e1cdc2aa3d57ac9d7/invoke.js"></script>
+     </div>
         
-        <!-- 📝 Overview Description Box (Ab Upar Aa Gaya) -->
-        <div id="movieDescArea" style="padding: 10px 16px 8px;"></div>
-        
-        <!-- 2. More in this Category (Tamasha Vertical List Style) -->
-        <div style="padding: 6px 0 30px;">
-            <div class="section-header">
-                <div class="section-title">More in this Category</div>
-            </div>
-            <div class="related-vertical-list" id="relatedCategoryMovies"></div>
-        </div>
+        <!-- 2. More in this Category (Horizontal Scroll) -->
+     <div style="padding: 6px 0 30px;">
+         <div class="section-header">
+             <div class="section-title">More in this Category</div>
+         </div>
+         <div class="movie-scroll" id="relatedCategoryMovies"></div>
+     </div>
 </div>
 
     <!-- 🍏 2026 APPLE visionOS BOTTOM NAVIGATION BAR -->
@@ -5711,69 +5540,61 @@ document.addEventListener('click', () => {
             const isYouTube = mUrl && (mUrl.includes('youtube.com') || mUrl.includes('youtu.be'));
 
             document.getElementById('movieDetailsArea').innerHTML = `
-                <div class="movie-header-row">
-                    <div>
-                        <h2 style="font-size:17px; font-weight:800; color:#fff; margin:0 0 4px 0; line-height:1.3;">${cleanMovieTitle}</h2>
-                        <div class="movie-meta-clean">
-                            <span class="meta-badge-hd">FULL HD</span>
-                            <span>${m.category || 'Movie'}</span>
-                            <span>•</span>
-                            <span>${viewCount} Views</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="movie-actions-bar">
-                    <!-- 1. Favorite Button -->
-                    <button id="playerFavBtn_${m.id}" class="action-btn ${isFavorite ? 'active' : ''}" onclick="window.toggleFav('movies', '${m.id}', event)">
-                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                        <span>${isFavorite ? 'Saved' : 'Favorite'}</span>
-                    </button>
-                    
-                    <!-- 2. Share Button -->
-                    <button class="action-btn" onclick="window.handleNativeSystemShare('${mUrl}', '${mTitle}')">
-                        <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
-                        <span>Share</span>
-                    </button>
-
-                    <!-- 3. Sirf YouTube Par Download Button Dikhayein (M3U8 Par Faltu Fullscreen Button Khatam) -->
-                    ${isYouTube ? `
-                        <button class="action-btn" onclick="window.downloadOrShareVideo('${mUrl}', '${mTitle}')">
-                            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                            <span>Download</span>
-                        </button>
-                    ` : ''}
+             <div class="movie-header-row">
+                 <div>
+                     <h2 style="font-size:17px; font-weight:800; color:#fff; margin:0 0 4px 0; line-height:1.3;">${cleanMovieTitle}</h2>
+                     <div class="movie-meta-clean">
+                         <span class="meta-badge-hd">FULL HD</span>
+                         <span>${m.category || 'Movie'}</span>
+                         <span>•</span>
+                         <span>${viewCount} Views</span>
+                     </div>
                  </div>
-                </div>
-            `;
+             </div>
 
-                // Overview box removed successfully
-            const descArea = document.getElementById('movieDescArea');
-            if (descArea) descArea.innerHTML = '';
+             <div class="movie-actions-bar">
+                 <!-- 1. Favorite Button -->
+                 <button id="playerFavBtn_${m.id}" class="action-btn ${isFavorite ? 'active' : ''}" onclick="window.toggleFav('movies', '${m.id}', event)">
+                     <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                     <span>${isFavorite ? 'Saved' : 'Favorite'}</span>
+                 </button>
+                 
+                 <!-- 2. Share Button -->
+                 <button class="action-btn" onclick="window.handleNativeSystemShare('${mUrl}', '${mTitle}')">
+                     <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+                     <span>Share</span>
+                 </button>
 
-            const relatedBox = document.getElementById('relatedCategoryMovies');
-            if (relatedBox) {
-                const sameCatMovies = window.allMovies.filter(item => (item.category || '').trim().toLowerCase() === (m.category || '').trim().toLowerCase() && String(item.id) !== String(m.id)).slice(0, 10);
-                const fallbackMovies = sameCatMovies.length ? sameCatMovies : window.allMovies.filter(item => String(item.id) !== String(m.id)).slice(0, 10);
-                
-                relatedBox.innerHTML = fallbackMovies.map(item => {
-                    const cleanItemTitle = window.cleanTitleName ? window.cleanTitleName(item.title || item.name) : (item.title || item.name);
-                    const itemDesc = item.desc ? item.desc : 'No detailed description available for this movie.';
-                    return `
-                        <div class="related-v-card" onclick="window.playMovie('${item.id}')">
-                            <div class="related-v-thumb">
-                                <img src="${item.thumb}" alt="${cleanItemTitle}" loading="lazy">
-                            </div>
-                            <div class="related-v-info">
-                                <h4 class="related-v-title">${cleanItemTitle}</h4>
-                                <p class="related-v-desc-box">${itemDesc}</p>
-                            </div>
-                        </div>
-                    `;
-                }).join('') || '<p style="color:#666; font-size:11px; padding:10px; text-align:center;">No more movies in this category.</p>';
-            }
+                 <!-- 3. Sirf YouTube Par Download Button Dikhayein -->
+                 ${isYouTube ? `
+                     <button class="action-btn" onclick="window.downloadOrShareVideo('${mUrl}', '${mTitle}')">
+                         <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                         <span>Download</span>
+                     </button>
+                 ` : ''}
+              </div>
+         `;
 
-            startNativePlayer('moviePlayerWrapper', m.url, false, m.id);
+         // 📝 Overview (Description) Box Populator
+         const descArea = document.getElementById('movieDescArea');
+         if (descArea) {
+             descArea.innerHTML = `
+                 <div class="desc-text" style="margin:0;">
+                     <b style="color:#fff; display:block; margin-bottom:4px;"><i class="fa fa-align-left" style="color:var(--primary); margin-right:5px;"></i> Overview:</b>
+                     ${m.desc ? m.desc : 'No detailed description available for this movie.'}
+                 </div>
+             `;
+         }
+
+         // 📜 Tamasha Vertical List Populator for Related Movies
+         const relatedBox = document.getElementById('relatedCategoryMovies');
+         if (relatedBox) {
+             const sameCatMovies = window.allMovies.filter(item => (item.category || '').trim().toLowerCase() === (m.category || '').trim().toLowerCase() && String(item.id) !== String(m.id)).slice(0, 10);
+             const fallbackMovies = sameCatMovies.length ? sameCatMovies : window.allMovies.filter(item => String(item.id) !== String(m.id)).slice(0, 10);
+             
+             relatedBox.innerHTML = fallbackMovies.map(item => window.renderMovieCard(item)).join('') || '<p style="color:#666; font-size:11px; padding:10px; text-align:center;">No more movies in this category.</p>';
+         }
+     startNativePlayer('moviePlayerWrapper', m.url, false, m.id);
         };
 
 // 🎙️ 2026 FAST APPLE SILENT VOICE SEARCH (NO POPUP - DIRECT MIC)
